@@ -650,7 +650,7 @@
   .perf.soon{background:var(--sun-soft);border-color:var(--sun-line);}
   .perf.late{background:var(--coral-soft);border-color:var(--line2);}
   .perf.done{background:var(--panel);opacity:.58;}
-  .perf .chk{width:26px;height:26px;border-radius:9px;font-size:13px;}
+  .perf .chk{width:26px;height:26px;border-radius:8px;font-size:13px;}
   .perf.done .chk{background:var(--mint);border-color:var(--mint);color:#fff;}
   .perf-body{flex:1;min-width:0;}
   .perf-t{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.4;word-break:break-word;}
@@ -659,14 +659,14 @@
   .perf-subj{color:var(--lav-ink);background:var(--lav-soft);border-radius:7px;padding:1px 7px;}
   .perf-due{color:var(--ink-soft);font-variant-numeric:tabular-nums;}
   .perf .dd{
-    flex:none;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;
+    flex:none;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;
     background:var(--panel2);color:var(--label);margin-top:1px;
   }
   .perf .dd.d0{background:var(--coral);color:var(--on-accent);}
   .perf .dd.soon{background:var(--sun);color:var(--sun-ink);}
   .perf .dd.late{background:#fff;border:1px solid var(--coral);color:var(--accent-ink);}
   .perf .dd.ok{background:var(--mint-soft);border:1px solid var(--mint-line);color:var(--mint-ink);}
-  .perf .perf-tools{display:flex;flex-direction:column;gap:2px;flex:none;margin:-3px -3px 0 0;}
+  .perf .perf-tools{display:flex;gap:2px;flex:none;margin:-2px -3px 0 0;}
   .perf-add{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
   .perf-add .row{display:flex;gap:6px;}
   .perf-add input{
@@ -3143,12 +3143,11 @@
     var sj = document.createElement("span"); sj.className = "perf-subj"; sj.textContent = it.subject || "과목";
     var du = document.createElement("span"); du.className = "perf-due";
     du.textContent = it.due ? (mmdd(it.due) + "(" + DOW[dowOf(it.due)] + ") 마감") : "마감일 없음";
-    mm.appendChild(sj); mm.appendChild(du);
-    body.appendChild(tt); body.appendChild(mm);
-
     var dd = document.createElement("span");
     dd.className = "dd" + (it.done ? " ok" : (d.cls ? " " + d.cls : ""));
     dd.textContent = it.done ? "완료 ✓" : d.t;
+    mm.appendChild(sj); mm.appendChild(du); mm.appendChild(dd);
+    body.appendChild(tt); body.appendChild(mm);
 
     var tools = document.createElement("div"); tools.className = "perf-tools";
     var ed = document.createElement("button");
@@ -3161,7 +3160,7 @@
     dl.addEventListener("click", function(){ deletePerf(it); });
     tools.appendChild(ed); tools.appendChild(dl);
 
-    wrap.appendChild(chk); wrap.appendChild(body); wrap.appendChild(dd); wrap.appendChild(tools);
+    wrap.appendChild(chk); wrap.appendChild(body); wrap.appendChild(tools);
     return wrap;
   }
   function perfEditor(it){
