@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-app-ver="2026-11-29-v12">
+<html lang="ko" data-app-ver="2026-11-29-v13">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -59,6 +59,7 @@
     --glow3:rgba(158,211,182,.20);
     --shadow:0 2px 10px rgba(120,90,60,.06), 0 10px 30px rgba(120,90,60,.05);
     --sh-accent:rgba(226,135,111,.28);
+    --star:#DE9A16;      /* 달력 별 — 테마마다 바탕에 맞춰 조금씩 진하게 */
   }
 
   /* ---- 2. 세이지 민트 (차분한 연두) ---- */
@@ -92,6 +93,7 @@
     --glow3:rgba(226,241,232,.40);
     --shadow:0 2px 10px rgba(70,95,70,.06), 0 10px 30px rgba(70,95,70,.05);
     --sh-accent:rgba(111,174,140,.30);
+    --star:#C08A0C;
   }
 
   /* ---- 3. 라벤더 (부드러운 연보라) ---- */
@@ -125,6 +127,7 @@
     --glow3:rgba(190,214,240,.22);
     --shadow:0 2px 10px rgba(90,70,120,.06), 0 10px 30px rgba(90,70,120,.05);
     --sh-accent:rgba(169,143,217,.30);
+    --star:#D1940F;
   }
 
   /* ---- 4. 스카이 블루 (맑은 하늘색) ---- */
@@ -158,6 +161,7 @@
     --glow3:rgba(226,236,247,.50);
     --shadow:0 2px 10px rgba(60,90,120,.06), 0 10px 30px rgba(60,90,120,.05);
     --sh-accent:rgba(127,174,217,.30);
+    --star:#CE8E0A;
   }
 
   /* ---- 5. 버터 옐로우 (포근한 크림 노랑) ---- */
@@ -191,6 +195,7 @@
     --glow3:rgba(252,242,218,.55);
     --shadow:0 2px 10px rgba(120,100,50,.06), 0 10px 30px rgba(120,100,50,.05);
     --sh-accent:rgba(221,183,84,.32);
+    --star:#B4741A;      /* 노란 바탕에서도 보이게 한 단계 진한 갈색 금색 */
   }
 
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
@@ -352,10 +357,18 @@
   .cal-cell.viewing{background:var(--tint);color:var(--accent-ink);}
   .cal-cell.on{background:linear-gradient(160deg,var(--g1),var(--g2));color:var(--on-accent);box-shadow:0 3px 8px var(--sh-accent);}
   .cal-cell .cal-dot{
-    position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+    position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
     width:4px;height:4px;border-radius:50%;background:var(--mint);opacity:.9;
   }
   .cal-cell.on .cal-dot{background:#fff;}
+  /* 계획 100% 달성한 날의 별 — 날짜 오른쪽 위에 작게 */
+  .cal-cell .cal-star{
+    position:absolute;top:0;right:2px;font-size:10px;line-height:1;
+    color:var(--star);text-shadow:0 0 2px #fff,0 0 1px #fff,0 1px 0 #fff;
+  }
+  .cal-cell.on .cal-star{color:var(--on-accent);text-shadow:0 1px 2px rgba(0,0,0,.28);}
+  .cal-legend{font-size:11px;font-weight:800;color:var(--ink-soft);}
+  .cal-legend b{color:var(--star);font-weight:900;}
   .cal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap;}
   .cal-sel{font-size:11.5px;font-weight:800;color:var(--label);}
 
@@ -552,6 +565,7 @@
   }
   .tool:active{background:var(--tint);}
   .add-row{display:flex;gap:6px;margin-top:12px;}
+  .add-row input[type=text].narrow{flex:0 0 84px;}
   .add-row input[type=text]{
     flex:1;min-width:0;border:1px dashed var(--line2);background:var(--paper);border-radius:12px;
     padding:11px 12px;font-size:14px;font-family:inherit;color:var(--ink);
@@ -564,7 +578,7 @@
   .add-row input:focus, .ed input:focus, textarea:focus{outline:2px solid var(--coral);outline-offset:1px;}
   .editor{background:var(--editor);border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:8px;}
   .editor .row{display:flex;gap:6px;align-items:center;}
-  .editor input[type=text], .editor input[type=number], .editor textarea{
+  .editor input[type=text], .editor input[type=number], .editor input[type=date], .editor textarea{
     border:1px solid var(--line2);border-radius:10px;background:#fff;font-family:inherit;
     font-size:14px;color:var(--ink);padding:9px 10px;width:100%;
   }
@@ -591,25 +605,86 @@
 
   .hint{font-size:11.5px;color:var(--ink-soft);margin-top:9px;line-height:1.55;}
 
-  /* ---------- roadmap ---------- */
-  .stage{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;margin-bottom:10px;}
-  .stage.s1{border-left:5px solid var(--peach);}
-  .stage.s2{border-left:5px solid var(--mint);}
-  .stage.s3{border-left:5px solid var(--lav);}
-  .stage-h{display:flex;align-items:center;justify-content:space-between;gap:8px;}
-  .stage-n{font-size:11px;font-weight:800;color:var(--label);letter-spacing:.04em;}
-  .stage-t{font-size:15px;font-weight:800;margin:2px 0 2px;}
-  .stage-p{font-size:12px;color:var(--ink-soft);margin-bottom:10px;}
-  .stage ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
-  .stage li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.5;}
-  .stage li.done span{color:#8B9E92;text-decoration:line-through;text-decoration-color:rgba(139,158,146,.4);}
-  .box{
-    flex:none;width:21px;height:21px;border-radius:7px;border:2px solid var(--line2);background:#fff;
-    color:transparent;font-size:12px;font-weight:900;display:grid;place-items:center;cursor:pointer;
-    margin-top:2px;font-family:inherit;transition:all .15s;
+  /* ---------- 시험·수행 탭 ---------- */
+  .term-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  .term-chip{
+    border:1px solid var(--line2);background:#fff;color:var(--ink-soft);font-family:inherit;
+    font-size:12.5px;font-weight:800;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:34px;
+    transition:background .15s,border-color .15s,color .15s;
   }
-  .stage li.done .box{background:var(--coral);border-color:var(--coral);color:var(--on-accent);}
-  .stage-prog{font-size:11px;font-weight:800;color:var(--ink-soft);background:var(--tint);border-radius:999px;padding:2px 9px;}
+  .term-chip .n{font-weight:700;color:var(--faint);margin-left:4px;font-variant-numeric:tabular-nums;}
+  .term-chip.on{background:var(--lav-soft);border-color:var(--lav-line);color:var(--lav-ink);}
+  .term-chip.on .n{color:var(--lav-ink);opacity:.75;}
+  .subj{
+    background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-bottom:7px;
+  }
+  .subj:last-child{margin-bottom:0;}
+  .subj-h{display:flex;align-items:flex-start;gap:6px;}
+  .subj-name{
+    flex:1;min-width:0;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;
+    word-break:break-word;line-height:1.4;
+  }
+  .subj-name .em{font-size:13px;margin-right:3px;}
+  .subj-tools{display:flex;gap:2px;flex:none;margin:-4px -4px 0 0;}
+  .subj-s{
+    font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin-top:3px;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .subj-s.none{color:var(--faint);font-style:normal;}
+  .subj .editor{margin-top:2px;}
+  .subj .editor .row{gap:5px;}
+  .subj .editor input{font-size:13px;padding:8px 9px;}
+  .term-add{margin-top:10px;}
+  .term-add input{font-size:13px;}
+  .term-del{display:flex;justify-content:flex-end;margin:-4px 0 8px;}
+  .term-del .mini{color:var(--faint);}
+
+  /* 수행평가 */
+  .perf{
+    display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:10px;margin-bottom:7px;transition:background .15s,border-color .15s,opacity .15s;
+  }
+  .perf:last-child{margin-bottom:0;}
+  .perf.soon{background:var(--sun-soft);border-color:var(--sun-line);}
+  .perf.late{background:var(--coral-soft);border-color:var(--line2);}
+  .perf.done{background:var(--panel);opacity:.58;}
+  .perf .chk{width:26px;height:26px;border-radius:9px;font-size:13px;}
+  .perf.done .chk{background:var(--mint);border-color:var(--mint);color:#fff;}
+  .perf-body{flex:1;min-width:0;}
+  .perf-t{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.4;word-break:break-word;}
+  .perf.done .perf-t{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(139,158,146,.45);}
+  .perf-m{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;font-weight:800;}
+  .perf-subj{color:var(--lav-ink);background:var(--lav-soft);border-radius:7px;padding:1px 7px;}
+  .perf-due{color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .perf .dd{
+    flex:none;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;
+    background:var(--panel2);color:var(--label);margin-top:1px;
+  }
+  .perf .dd.d0{background:var(--coral);color:var(--on-accent);}
+  .perf .dd.soon{background:var(--sun);color:var(--sun-ink);}
+  .perf .dd.late{background:#fff;border:1px solid var(--coral);color:var(--accent-ink);}
+  .perf .dd.ok{background:var(--mint-soft);border:1px solid var(--mint-line);color:var(--mint-ink);}
+  .perf .perf-tools{display:flex;flex-direction:column;gap:2px;flex:none;margin:-3px -3px 0 0;}
+  .perf-add{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
+  .perf-add .row{display:flex;gap:6px;}
+  .perf-add input{
+    border:1px dashed var(--line2);background:var(--paper);border-radius:12px;padding:10px 11px;
+    font-family:inherit;font-size:13.5px;color:var(--ink);min-width:0;
+  }
+  .perf-add input[type=text]{flex:1;}
+  .perf-add .subj-in{flex:0 0 84px !important;}
+  .perf-add input[type=date]{flex:0 0 auto;font-weight:700;color:var(--ink-soft);}
+  /* 오늘 탭의 다가오는 수행평가 한 줄 */
+  .perf-strip{
+    display:flex;align-items:center;gap:7px;width:100%;text-align:left;font-family:inherit;
+    background:var(--sun-soft);border:1px solid var(--sun-line);border-radius:14px;
+    padding:10px 13px;margin:0 0 12px;color:#7A5F1E;font-size:12.5px;font-weight:800;cursor:pointer;
+    line-height:1.45;
+  }
+  .perf-strip .ps-ico{flex:none;font-size:14px;line-height:1;}
+  .perf-strip .ps-t{flex:1;min-width:0;}
+  .perf-strip .ps-t b{color:var(--accent-ink);}
+  .perf-strip .ps-go{flex:none;font-size:11.5px;color:var(--sun-ink);white-space:nowrap;}
 
   /* ---------- history ---------- */
   .hrow{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
@@ -701,7 +776,7 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab on" data-tab="today" role="tab">오늘</button>
-    <button class="tab" data-tab="roadmap" role="tab">3단계 로드맵</button>
+    <button class="tab" data-tab="exam" role="tab">시험·수행</button>
     <button class="tab" data-tab="history" role="tab">지난 기록</button>
   </nav>
 
@@ -733,6 +808,13 @@
       </button>
       <div class="ev-body" id="evBody" hidden></div>
     </div>
+
+    <!-- 다가오는 수행평가 한 줄 (있을 때만) -->
+    <button class="perf-strip" id="perfStrip" type="button" hidden>
+      <span class="ps-ico" aria-hidden="true">📌</span>
+      <span class="ps-t" id="perfStripT">—</span>
+      <span class="ps-go">시험·수행 ›</span>
+    </button>
 
     <!-- academy schedule (헤더를 누르면 접기/펼치기) -->
     <div class="card ac-card" id="acCard">
@@ -779,6 +861,7 @@
         <div class="cal-grid" id="calGrid" role="group" aria-label="할 일을 넣을 날짜 선택"></div>
         <div class="cal-foot">
           <span class="cal-sel" id="calSelText">넣을 날짜: —</span>
+          <span class="cal-legend"><b>★</b> 계획 100%</span>
           <button class="mini" id="calToday" type="button">오늘로</button>
         </div>
       </div>
@@ -857,16 +940,52 @@
 
   </section>
 
-  <!-- ======= ROADMAP ======= -->
-  <section id="tab-roadmap" hidden>
+  <!-- ======= 시험·수행 ======= -->
+  <section id="tab-exam" hidden>
+
+    <!-- 시험 범위 -->
     <div class="card">
       <div class="card-h">
-        <div class="card-t"><span class="ico">🗺️</span>고1 1등급 3단계 로드맵</div>
-        <span class="card-sub" id="roadRate">0%</span>
+        <div class="card-t"><span class="ico">📝</span>시험 범위</div>
+        <span class="card-sub" id="examSub">—</span>
       </div>
-      <p class="hint" style="margin:0 0 12px;">속도가 느리고 선행이 적은 아이에게는 <b>진도보다 '시간 안에 끝내는 감각'</b>이 먼저예요. 단계마다 체크해 두면 지금 어디쯤인지 보여요.</p>
-      <div id="stages"></div>
+      <div class="term-chips" id="termChips" role="group" aria-label="어느 시험을 볼지 고르기"></div>
+      <div class="term-del" id="termDelWrap" hidden>
+        <button class="mini" id="termDel" type="button">이 시험 이름 지우기</button>
+      </div>
+      <div id="examList"></div>
+      <form class="add-row term-add" id="subjectForm" autocomplete="off">
+        <input class="narrow" type="text" id="subjName" placeholder="과목" maxlength="20" aria-label="과목">
+        <input type="text" id="subjScope" placeholder="범위 (예: 1단원~3단원, 프린트 1~4)" maxlength="140" aria-label="시험 범위">
+        <button class="btn btn-mint btn-sm" type="submit">+ 추가</button>
+      </form>
+      <form class="add-row term-add" id="termForm" autocomplete="off">
+        <input type="text" id="termName" placeholder="시험 이름 추가 (예: 3월 학력평가)" maxlength="24" aria-label="시험 이름">
+        <button class="btn btn-ghost btn-sm" type="submit">+ 시험</button>
+      </form>
+      <p class="hint">고른 시험의 과목별 범위를 적어 두면, 시험 기간에 바로 꺼내 볼 수 있어요. 카드의 <b>✎</b>로 고치고 <b>✕</b>로 지웁니다. 아이 폰·엄마 폰이 몇 초 안에 같이 맞춰져요.</p>
     </div>
+
+    <!-- 수행평가 -->
+    <div class="card">
+      <div class="card-h">
+        <div class="card-t"><span class="ico">📌</span>수행평가 마감</div>
+        <span class="card-sub" id="perfSub">—</span>
+      </div>
+      <div id="perfList"></div>
+      <form class="perf-add" id="perfForm" autocomplete="off">
+        <div class="row">
+          <input class="subj-in" type="text" id="perfSubj" placeholder="과목" maxlength="16" aria-label="수행평가 과목">
+          <input type="text" id="perfTitle" placeholder="수행평가 이름 (예: 시 낭송 발표)" maxlength="60" aria-label="수행평가 이름">
+        </div>
+        <div class="row">
+          <input type="date" id="perfDue" aria-label="마감일">
+          <button class="btn btn-mint btn-sm" type="submit" style="flex:1;">+ 수행평가 추가</button>
+        </div>
+      </form>
+      <p class="hint">마감일이 가까운 순서로 보이고, 끝낸 수행평가는 체크해서 흐리게 내려 두세요. <b>7일 안에 마감</b>이면 ‘오늘’ 탭 위쪽에도 한 줄로 알려 줘요.</p>
+    </div>
+
   </section>
 
   <!-- ======= HISTORY ======= -->
@@ -987,29 +1106,13 @@
   }
   function defaultPlanFor(dow){ return dailyPlan(); }
 
-  var ROADMAP = [
-    { key:"s1", tag:"1단계", cls:"s1", title:"습관 · 속도 잡기", period:"2026년 11월 ~ 12월",
-      items:[
-        "매일 20분 타이머로 한 세트 끝내기 (속도 감각 만들기)",
-        "수학 — 공통수학1 복습 + 마플 순열·조합 (학원 숙제·오답 정리)",
-        "국어 — 고전운문 어휘·해석 + 비문학 1지문/일 (근거 밑줄까지)",
-        "영어 — 문법 개념 1파트 + 고1 모의고사 독해 3~4지문 시간 재기",
-        "과학 — EBS 통합과학1 1회독 (강의 1개 듣고 용어 정리)"
-      ]},
-    { key:"s2", tag:"2단계", cls:"s2", title:"실전 속도", period:"2027년 1월 ~ 2월 (겨울방학)",
-      items:[
-        "공통수학1 2회독 (틀린 문제만 다시)",
-        "40분 실전 세트 풀기 — 시간 재고 끊기지 않게",
-        "수행평가 대비 독서·진로탐구 도서 2권 읽고 기록 남기기",
-        "윈터스쿨(1/1~1개월) 기간엔 학원 숙제 소화 + 통합과학 인강 30분으로 유지"
-      ]},
-    { key:"s3", tag:"3단계", cls:"s3", title:"입학 직후 자리잡기", period:"2027년 3월 ~",
-      items:[
-        "1학기 수업 학습지 100% 완성 (수학 포트폴리오 20점 만점)",
-        "학술·진로 동아리 한 곳 자리잡기",
-        "첫 중간고사까지 40분 실전 감각 유지"
-      ]}
-  ];
+  /* ---- 시험·수행 ——
+     2026-11-29 아이 요청: 잘 이해되지 않던 '3단계 로드맵' 탭을 '시험·수행' 탭으로 바꿈.
+     아래 네 가지 시험 이름은 늘 보여 주고, 내용을 적으면 그때부터 저장·동기화한다. */
+  var EXAM_TERMS = ["1학기 중간고사","1학기 기말고사","2학기 중간고사","2학기 기말고사"];
+  var PERF_SOON_DAYS = 7;      // 오늘 탭 한 줄 알림: 며칠 안에 마감인 것까지 보여 줄지
+  var examEditing = null;      // { id } 편집 중인 과목 범위
+  var perfEditing = null;      // { id } 편집 중인 수행평가
 
   /* ================= helpers ================= */
   function $(id){ return document.getElementById(id); }
@@ -1131,6 +1234,7 @@
   var store = loadStore();
   var planSnap = JSON.stringify(store.plan);
   var roadmapSnap = JSON.stringify(store.roadmap);
+  normalizeExamStore();
 
   /* ---- 요일 계산 버그로 다음 주에 복사된 체크 청소 ----
      2026-11-22 이전에 만들어진 2026-11-23~11-27 기록은 예전 dateForDow()가 '다음 주 같은 요일'로
@@ -1178,7 +1282,8 @@
     });
   }
   function freshStore(){
-    var s = { ver:3, plan:{}, days:{}, roadmap:{}, planTs:{}, roadmapTs:0, planDates:{}, planDateTs:{} };
+    var s = { ver:3, plan:{}, days:{}, roadmap:{}, planTs:{}, roadmapTs:0, planDates:{}, planDateTs:{},
+              exam:{ terms:{}, termDel:{}, cur:"" }, perf:{ items:[], del:{} } };
     DAY_ORDER.forEach(function(d){ s.plan[d] = defaultPlanFor(d); });
     return s;
   }
@@ -1196,6 +1301,8 @@
           s.planTs = (p.planTs && typeof p.planTs === "object") ? p.planTs : {};
           s.planDates = (p.planDates && typeof p.planDates === "object") ? p.planDates : {};
           s.planDateTs = (p.planDateTs && typeof p.planDateTs === "object") ? p.planDateTs : {};
+          s.exam = (p.exam && typeof p.exam === "object") ? p.exam : { terms:{}, termDel:{}, cur:"" };
+          s.perf = (p.perf && typeof p.perf === "object") ? p.perf : { items:[], del:{} };
           Object.keys(s.planDates).forEach(function(k){
             s.planDates[k] = Array.isArray(s.planDates[k]) ? cloneItems(s.planDates[k]) : [];
           });
@@ -1328,6 +1435,15 @@
     var n = 0;
     itemsFor(k).forEach(function(it){ if (r.done[it.id]) n++; });
     return n;
+  }
+  // 그 날 계획을 하나도 빼놓지 않고 다 했는지 (항목 1개 이상 + 100%) — 달력 별(★) 기준
+  function dayFull(k){
+    var items = itemsFor(k);
+    if (!items.length) return false;
+    var r = store.days[k];
+    if (!r || !r.done) return false;
+    for (var i=0;i<items.length;i++){ if (!r.done[items[i].id]) return false; }
+    return true;
   }
   function anyDone(k){
     var r = store.days[k];
@@ -1940,12 +2056,21 @@
     b.setAttribute("aria-pressed", on ? "true" : "false");
     var label = (ym.m+1) + "월 " + dayN + "일 " + DOW[dow] + "요일" + (on ? " · 선택됨" : "");
     var extra = datePlan(key);
+    var full = dayFull(key);
     if (extra && extra.length){
       var dot = document.createElement("i");
       dot.className = "cal-dot";
       dot.setAttribute("aria-hidden", "true");
       b.appendChild(dot);
       label += " · 이 날에 따로 넣은 할 일 " + extra.length + "개";
+    }
+    if (full){
+      var star = document.createElement("span");
+      star.className = "cal-star";
+      star.textContent = "★";
+      star.setAttribute("aria-hidden", "true");
+      b.appendChild(star);
+      label += " · 계획 100% 달성";
     }
     b.setAttribute("aria-label", label);
     b.addEventListener("click", function(){ toggleAddDate(key); });
@@ -2761,52 +2886,510 @@
     });
   }
 
-  /* ================= roadmap ================= */
-  function renderRoadmap(){
-    var box = $("stages");
-    box.innerHTML = "";
-    var totalItems = 0, doneItems = 0;
-
-    ROADMAP.forEach(function(st){
-      var checks = store.roadmap[st.key] || [];
-      var doneN = st.items.filter(function(_, i){ return !!checks[i]; }).length;
-      totalItems += st.items.length; doneItems += doneN;
-
-      var el = document.createElement("div");
-      el.className = "stage " + st.cls;
-
-      var head = document.createElement("div");
-      head.className = "stage-h";
-      var l = document.createElement("div");
-      var n = document.createElement("div"); n.className = "stage-n"; n.textContent = st.tag + " · " + st.period;
-      var t = document.createElement("div"); t.className = "stage-t"; t.textContent = st.title;
-      l.appendChild(n); l.appendChild(t);
-      var pr = document.createElement("span"); pr.className = "stage-prog"; pr.textContent = doneN + "/" + st.items.length;
-      head.appendChild(l); head.appendChild(pr);
-      el.appendChild(head);
-
-      var ul = document.createElement("ul");
-      st.items.forEach(function(txt, i){
-        var li = document.createElement("li");
-        if (checks[i]) li.className = "done";
-        var b = document.createElement("button");
-        b.className = "box"; b.type = "button"; b.textContent = "✓";
-        b.setAttribute("aria-label", (checks[i] ? "완료 취소: " : "완료: ") + txt);
-        b.addEventListener("click", function(){
-          var arr = store.roadmap[st.key] || [];
-          arr[i] = !arr[i];
-          store.roadmap[st.key] = arr;
-          saveStore(); renderRoadmap();
-        });
-        var sp = document.createElement("span"); sp.textContent = txt;
-        li.appendChild(b); li.appendChild(sp);
-        ul.appendChild(li);
+  /* ================= 시험 범위 · 수행평가 =================
+     저장 모양
+       store.exam = {
+         cur: "1학기 중간고사",                                  // 이 기기에서 고른 시험(동기화 안 함)
+         terms: { "1학기 중간고사": { upd, subjects:[{ id, subject, scope, upd }], del:{ id: 지운 시각 } }, … },
+         termDel: { "지운 시험 이름": 지운 시각 }
+       }
+       store.perf = { items:[{ id, subject, title, due:"YYYY-MM-DD", done, upd }], del:{ id: 지운 시각 } }
+     두 폰이 같이 고칠 수 있으니 항목마다 upd(바뀐 시각)를 두고, 지운 항목은 del에 시각을 남겨
+     '지웠다'는 사실도 함께 맞춘다. */
+  function examStore(){
+    var e = store.exam;
+    if (!e || typeof e !== "object") e = store.exam = {};
+    if (!e.terms || typeof e.terms !== "object") e.terms = {};
+    if (!e.termDel || typeof e.termDel !== "object") e.termDel = {};
+    if (typeof e.cur !== "string") e.cur = "";
+    return e;
+  }
+  function perfStore(){
+    var p = store.perf;
+    if (!p || typeof p !== "object") p = store.perf = {};
+    if (!Array.isArray(p.items)) p.items = [];
+    if (!p.del || typeof p.del !== "object") p.del = {};
+    return p;
+  }
+  function normalizeExamStore(){
+    var e = examStore(), p = perfStore();
+    Object.keys(e.terms).forEach(function(n){
+      var t = e.terms[n];
+      if (!t || typeof t !== "object"){ e.terms[n] = { upd:0, subjects:[], del:{} }; return; }
+      if (!Array.isArray(t.subjects)) t.subjects = [];
+      if (!t.del || typeof t.del !== "object") t.del = {};
+      if (typeof t.upd !== "number") t.upd = 0;
+      t.subjects = t.subjects.filter(function(it){ return !!it && !!it.id; });
+      t.subjects.forEach(function(it){
+        if (typeof it.subject !== "string") it.subject = "";
+        if (typeof it.scope !== "string") it.scope = "";
+        if (typeof it.upd !== "number") it.upd = 0;
       });
-      el.appendChild(ul);
-      box.appendChild(el);
     });
+    p.items = p.items.filter(function(it){ return !!it && !!it.id; });
+    p.items.forEach(function(it){
+      it.done = !!it.done;
+      if (typeof it.subject !== "string") it.subject = "";
+      if (typeof it.title !== "string") it.title = "";
+      if (typeof it.due !== "string") it.due = "";
+      if (typeof it.upd !== "number") it.upd = 0;
+    });
+  }
+  function termNames(){
+    var e = examStore(), out = EXAM_TERMS.slice();
+    Object.keys(e.terms).forEach(function(n){
+      if (out.indexOf(n) < 0 && !e.termDel[n]) out.push(n);
+    });
+    return out;
+  }
+  function curTerm(){
+    var e = examStore(), names = termNames();
+    if (names.indexOf(e.cur) < 0) e.cur = names[0] || "";
+    return e.cur;
+  }
+  function termRec(name, create){
+    var e = examStore(), t = e.terms[name];
+    if ((!t || typeof t !== "object") && create){
+      t = e.terms[name] = { upd:0, subjects:[], del:{} };
+      delete e.termDel[name];
+    }
+    if (!t) return null;
+    if (!Array.isArray(t.subjects)) t.subjects = [];
+    if (!t.del || typeof t.del !== "object") t.del = {};
+    return t;
+  }
+  function termCount(name){
+    var t = examStore().terms[name];
+    return (t && Array.isArray(t.subjects)) ? t.subjects.length : 0;
+  }
+  // 마감까지 남은 날 — 오늘 마감 / D-3 / 지남
+  function ddayInfo(due){
+    if (!due || !/^\d{4}-\d{2}-\d{2}$/.test(due)) return { t:"날짜 없음", cls:"", n:null };
+    var n = Math.round((parseKey(due) - parseKey(todayKey())) / 86400000);
+    if (n === 0) return { t:"오늘 마감", cls:"d0", n:0 };
+    if (n > 0) return { t:"D-" + n, cls:(n <= PERF_SOON_DAYS ? "soon" : ""), n:n };
+    return { t:"지남", cls:"late", n:n };
+  }
 
-    $("roadRate").textContent = totalItems ? Math.round(doneItems/totalItems*100) + "%" : "0%";
+  /* ---- 그리기 ---- */
+  function renderExam(){
+    renderTermChips();
+    renderSubjects();
+    renderPerf();
+    renderPerfStrip();
+  }
+  function renderTermChips(){
+    var box = $("termChips");
+    if (!box) return;
+    var cur = curTerm();
+    box.innerHTML = "";
+    termNames().forEach(function(n){
+      var cnt = termCount(n);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "term-chip" + (n === cur ? " on" : "");
+      b.setAttribute("data-term", n);
+      b.setAttribute("aria-pressed", n === cur ? "true" : "false");
+      b.appendChild(document.createTextNode(n));
+      if (cnt){
+        var c = document.createElement("span"); c.className = "n"; c.textContent = String(cnt);
+        b.appendChild(c);
+      }
+      box.appendChild(b);
+    });
+    var wrap = $("termDelWrap");
+    if (wrap) wrap.hidden = (EXAM_TERMS.indexOf(cur) >= 0);
+    var n2 = termCount(cur);
+    var sub = $("examSub");
+    if (sub) sub.textContent = n2 ? (n2 + "과목 적어 둠") : "아직 비어 있어요";
+  }
+  function renderSubjects(){
+    var host = $("examList");
+    if (!host) return;
+    host.innerHTML = "";
+    var t = termRec(curTerm(), false);
+    var list = t ? t.subjects.slice() : [];
+    if (!list.length){
+      var e = document.createElement("div");
+      e.className = "empty"; e.style.padding = "12px 6px";
+      e.textContent = "이 시험에 적어 둔 범위가 없어요. 아래에 과목과 범위를 넣어 보세요.";
+      host.appendChild(e);
+      return;
+    }
+    list.forEach(function(it){ host.appendChild(subjectCard(it)); });
+  }
+  function subjectCard(it){
+    var wrap = document.createElement("div");
+    wrap.className = "subj";
+    if (examEditing && examEditing.id === it.id){ wrap.appendChild(subjectEditor(it)); return wrap; }
+    var h = document.createElement("div"); h.className = "subj-h";
+    var nm = document.createElement("div"); nm.className = "subj-name"; nm.textContent = it.subject || "과목";
+    var tools = document.createElement("div"); tools.className = "subj-tools";
+    var ed = document.createElement("button");
+    ed.type = "button"; ed.className = "tool"; ed.textContent = "✎";
+    ed.setAttribute("aria-label", (it.subject || "과목") + " 범위 수정");
+    ed.addEventListener("click", function(){ examEditing = { id: it.id }; renderSubjects(); });
+    var dl = document.createElement("button");
+    dl.type = "button"; dl.className = "tool"; dl.textContent = "✕";
+    dl.setAttribute("aria-label", (it.subject || "과목") + " 범위 삭제");
+    dl.addEventListener("click", function(){ deleteSubject(it); });
+    tools.appendChild(ed); tools.appendChild(dl);
+    h.appendChild(nm); h.appendChild(tools);
+    var sc = document.createElement("div");
+    sc.className = "subj-s" + (it.scope ? "" : " none");
+    sc.textContent = it.scope || "범위를 아직 안 적었어요";
+    wrap.appendChild(h); wrap.appendChild(sc);
+    return wrap;
+  }
+  function subjectEditor(it){
+    var box = document.createElement("div");
+    box.className = "editor";
+    box.style.flex = "1";
+    var r1 = document.createElement("div"); r1.className = "row";
+    var a = document.createElement("input");
+    a.type = "text"; a.value = it.subject || ""; a.maxLength = 20;
+    a.style.flex = "0 0 84px"; a.setAttribute("aria-label", "과목");
+    var b = document.createElement("input");
+    b.type = "text"; b.value = it.scope || ""; b.maxLength = 140;
+    b.setAttribute("aria-label", "시험 범위");
+    r1.appendChild(a); r1.appendChild(b);
+    var r2 = document.createElement("div"); r2.className = "row";
+    var ok = document.createElement("button"); ok.type = "button";
+    ok.className = "btn btn-mint btn-sm"; ok.textContent = "저장";
+    ok.addEventListener("click", function(){
+      var name = a.value.trim(), scope = b.value.trim();
+      if (!name){ toast("과목을 적어 주세요"); a.focus(); return; }
+      var t = termRec(curTerm(), true);
+      var i = idxOf(t.subjects, it.id);
+      if (i >= 0){ t.subjects[i].subject = name; t.subjects[i].scope = scope; t.subjects[i].upd = Date.now(); }
+      t.upd = Date.now();
+      examEditing = null;
+      saveStore(); renderExam(); toast("고쳤어요");
+    });
+    var cc = document.createElement("button"); cc.type = "button";
+    cc.className = "btn btn-ghost btn-sm"; cc.textContent = "취소";
+    cc.addEventListener("click", function(){ examEditing = null; renderSubjects(); });
+    var dd = document.createElement("button"); dd.type = "button";
+    dd.className = "btn btn-ghost btn-sm"; dd.textContent = "지우기";
+    dd.style.flex = "0 0 auto"; dd.style.color = "var(--faint)";
+    dd.addEventListener("click", function(){ deleteSubject(it); });
+    r2.appendChild(ok); r2.appendChild(cc); r2.appendChild(dd);
+    box.appendChild(r1); box.appendChild(r2);
+    return box;
+  }
+  function deleteSubject(it){
+    if (!confirm("'" + (it.subject || "과목") + "' 시험 범위를 지울까요?")) return;
+    var t = termRec(curTerm(), true);
+    var i = idxOf(t.subjects, it.id);
+    if (i >= 0) t.subjects.splice(i, 1);
+    t.del[it.id] = Date.now();
+    t.upd = Date.now();
+    examEditing = null;
+    saveStore(); renderExam(); toast("지웠어요");
+  }
+
+  /* ---- 수행평가 ---- */
+  function perfSorted(){
+    return perfStore().items.slice().sort(function(a, b){
+      if (!!a.done !== !!b.done) return a.done ? 1 : -1;        // 아직 안 한 것 먼저
+      var ad = a.due || "9999-12-31", bd = b.due || "9999-12-31";
+      if (ad !== bd){
+        if (a.done) return ad < bd ? 1 : -1;                    // 끝난 건 최근 마감부터
+        return ad < bd ? -1 : 1;                                // 남은 건 마감 가까운 순
+      }
+      return (+a.upd || 0) - (+b.upd || 0);
+    });
+  }
+  function renderPerf(){
+    var host = $("perfList");
+    if (!host) return;
+    host.innerHTML = "";
+    var items = perfSorted();
+    var open = items.filter(function(it){ return !it.done; }).length;
+    var sub = $("perfSub");
+    if (sub) sub.textContent = items.length ? ("남은 " + open + "개 · 모두 " + items.length + "개") : "아직 없어요";
+    if (!items.length){
+      var e = document.createElement("div");
+      e.className = "empty"; e.style.padding = "12px 6px";
+      e.textContent = "아직 적어 둔 수행평가가 없어요. 마감일을 넣어 두면 D-day로 알려 줘요.";
+      host.appendChild(e);
+      return;
+    }
+    items.forEach(function(it){ host.appendChild(perfCard(it)); });
+  }
+  function perfCard(it){
+    var d = ddayInfo(it.due);
+    var wrap = document.createElement("div");
+    var cls = "perf";
+    if (it.done) cls += " done";
+    else if (d.n !== null && d.n < 0) cls += " late";
+    else if (d.n !== null && d.n <= PERF_SOON_DAYS) cls += " soon";
+    wrap.className = cls;
+    if (perfEditing && perfEditing.id === it.id){ wrap.appendChild(perfEditor(it)); return wrap; }
+
+    var chk = document.createElement("button");
+    chk.type = "button"; chk.className = "chk"; chk.textContent = "✓";
+    chk.setAttribute("aria-pressed", it.done ? "true" : "false");
+    chk.setAttribute("aria-label", (it.title || "수행평가") + (it.done ? " 완료 취소" : " 제출 완료로 체크"));
+    chk.addEventListener("click", function(){ togglePerf(it.id); });
+
+    var body = document.createElement("div"); body.className = "perf-body";
+    var tt = document.createElement("div"); tt.className = "perf-t"; tt.textContent = it.title || "수행평가";
+    var mm = document.createElement("div"); mm.className = "perf-m";
+    var sj = document.createElement("span"); sj.className = "perf-subj"; sj.textContent = it.subject || "과목";
+    var du = document.createElement("span"); du.className = "perf-due";
+    du.textContent = it.due ? (mmdd(it.due) + "(" + DOW[dowOf(it.due)] + ") 마감") : "마감일 없음";
+    mm.appendChild(sj); mm.appendChild(du);
+    body.appendChild(tt); body.appendChild(mm);
+
+    var dd = document.createElement("span");
+    dd.className = "dd" + (it.done ? " ok" : (d.cls ? " " + d.cls : ""));
+    dd.textContent = it.done ? "완료 ✓" : d.t;
+
+    var tools = document.createElement("div"); tools.className = "perf-tools";
+    var ed = document.createElement("button");
+    ed.type = "button"; ed.className = "tool"; ed.textContent = "✎";
+    ed.setAttribute("aria-label", (it.title || "수행평가") + " 수정");
+    ed.addEventListener("click", function(){ perfEditing = { id: it.id }; renderPerf(); });
+    var dl = document.createElement("button");
+    dl.type = "button"; dl.className = "tool"; dl.textContent = "✕";
+    dl.setAttribute("aria-label", (it.title || "수행평가") + " 삭제");
+    dl.addEventListener("click", function(){ deletePerf(it); });
+    tools.appendChild(ed); tools.appendChild(dl);
+
+    wrap.appendChild(chk); wrap.appendChild(body); wrap.appendChild(dd); wrap.appendChild(tools);
+    return wrap;
+  }
+  function perfEditor(it){
+    var box = document.createElement("div");
+    box.className = "editor";
+    box.style.flex = "1";
+    var r1 = document.createElement("div"); r1.className = "row";
+    var a = document.createElement("input");
+    a.type = "text"; a.value = it.subject || ""; a.maxLength = 16;
+    a.style.flex = "0 0 74px"; a.setAttribute("aria-label", "과목");
+    var b = document.createElement("input");
+    b.type = "text"; b.value = it.title || ""; b.maxLength = 60;
+    b.setAttribute("aria-label", "수행평가 이름");
+    r1.appendChild(a); r1.appendChild(b);
+    var r2 = document.createElement("div"); r2.className = "row";
+    var dt = document.createElement("input");
+    dt.type = "date"; dt.value = it.due || ""; dt.setAttribute("aria-label", "마감일");
+    dt.style.flex = "1";
+    var ok = document.createElement("button"); ok.type = "button";
+    ok.className = "btn btn-mint btn-sm"; ok.textContent = "저장";
+    ok.addEventListener("click", function(){
+      var subj = a.value.trim(), title = b.value.trim(), due = dt.value;
+      if (!title){ toast("수행평가 이름을 적어 주세요"); b.focus(); return; }
+      if (!due){ toast("마감일을 골라 주세요"); dt.focus(); return; }
+      var p = perfStore(), i = idxOf(p.items, it.id);
+      if (i >= 0){
+        p.items[i].subject = subj; p.items[i].title = title; p.items[i].due = due; p.items[i].upd = Date.now();
+      }
+      perfEditing = null;
+      saveStore(); renderExam(); toast("고쳤어요");
+    });
+    r2.appendChild(dt); r2.appendChild(ok);
+    var r3 = document.createElement("div"); r3.className = "row";
+    var cc = document.createElement("button"); cc.type = "button";
+    cc.className = "btn btn-ghost btn-sm"; cc.textContent = "취소";
+    cc.addEventListener("click", function(){ perfEditing = null; renderPerf(); });
+    var dd = document.createElement("button"); dd.type = "button";
+    dd.className = "btn btn-ghost btn-sm"; dd.textContent = "지우기";
+    dd.style.color = "var(--faint)";
+    dd.addEventListener("click", function(){ deletePerf(it); });
+    r3.appendChild(cc); r3.appendChild(dd);
+    box.appendChild(r1); box.appendChild(r2); box.appendChild(r3);
+    return box;
+  }
+  function togglePerf(id){
+    var p = perfStore(), i = idxOf(p.items, id);
+    if (i < 0) return;
+    p.items[i].done = !p.items[i].done;
+    p.items[i].upd = Date.now();
+    saveStore(); renderExam();
+    if (p.items[i].done) toast("수행평가 하나 끝냈어요 ✓");
+  }
+  function deletePerf(it){
+    if (!confirm("'" + (it.title || "수행평가") + "'를 지울까요?")) return;
+    var p = perfStore(), i = idxOf(p.items, it.id);
+    if (i >= 0) p.items.splice(i, 1);
+    p.del[it.id] = Date.now();
+    perfEditing = null;
+    saveStore(); renderExam(); toast("지웠어요");
+  }
+  /* 오늘 탭 위쪽 한 줄 — 7일 안에 마감인 수행평가 */
+  function upcomingPerf(){
+    var out = perfStore().items.filter(function(it){
+      if (it.done || !it.due) return false;
+      var n = Math.round((parseKey(it.due) - parseKey(todayKey())) / 86400000);
+      return n <= PERF_SOON_DAYS;
+    });
+    out.sort(function(a, b){ return a.due < b.due ? -1 : (a.due > b.due ? 1 : 0); });
+    return out;
+  }
+  function renderPerfStrip(){
+    var el = $("perfStrip");
+    if (!el) return;
+    var list = upcomingPerf();
+    if (!list.length){ el.hidden = true; return; }
+    var it = list[0], d = ddayInfo(it.due);
+    var t = $("perfStripT");
+    t.innerHTML = "";
+    var b = document.createElement("b");
+    b.textContent = (d.n !== null && d.n < 0) ? "수행평가 마감 지남" : ("수행평가 " + d.t);
+    t.appendChild(b);
+    t.appendChild(document.createTextNode(" · " + (it.subject ? it.subject + " " : "") + (it.title || "")));
+    if (list.length > 1) t.appendChild(document.createTextNode(" 외 " + (list.length - 1) + "개"));
+    el.hidden = false;
+    el.setAttribute("aria-label", "다가오는 수행평가 보기 — 시험·수행 탭으로 이동");
+  }
+
+  function bindExam(){
+    var chips = $("termChips");
+    if (chips) chips.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-term]") : null;
+      if (!b) return;
+      examStore().cur = b.getAttribute("data-term");
+      examEditing = null;
+      persistStore();
+      renderExam();
+    });
+    var tdel = $("termDel");
+    if (tdel) tdel.addEventListener("click", function(){
+      var cur = curTerm();
+      if (EXAM_TERMS.indexOf(cur) >= 0) return;
+      if (!confirm("'" + cur + "' 시험 이름을 지울까요?\n(그 시험에 적은 범위도 함께 지워져요)")) return;
+      var e = examStore();
+      e.termDel[cur] = Date.now();
+      delete e.terms[cur];
+      e.cur = "";
+      saveStore(); renderExam(); toast("지웠어요");
+    });
+    var sf = $("subjectForm");
+    if (sf) sf.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var name = $("subjName").value.trim(), scope = $("subjScope").value.trim();
+      if (!name){ toast("과목을 적어 주세요"); $("subjName").focus(); return; }
+      var t = termRec(curTerm(), true), now = Date.now();
+      var i = -1;
+      t.subjects.forEach(function(it, k){ if (it.subject === name) i = k; });
+      if (i >= 0){ t.subjects[i].scope = scope; t.subjects[i].upd = now; }
+      else t.subjects.push({ id: uid(), subject: name, scope: scope, upd: now });
+      t.upd = now;
+      $("subjName").value = ""; $("subjScope").value = "";
+      saveStore(); renderExam();
+      toast(i >= 0 ? "'" + name + "' 범위를 고쳤어요" : "'" + name + "' 범위를 넣었어요");
+    });
+    var tf = $("termForm");
+    if (tf) tf.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var name = $("termName").value.trim();
+      if (!name){ toast("시험 이름을 적어 주세요"); $("termName").focus(); return; }
+      var e = examStore();
+      var isNew = termNames().indexOf(name) < 0;
+      if (isNew){
+        e.terms[name] = { upd: Date.now(), subjects:[], del:{} };
+        delete e.termDel[name];
+      }
+      e.cur = name;
+      $("termName").value = "";
+      saveStore(); renderExam();
+      toast(isNew ? "'" + name + "' 시험을 넣었어요" : "'" + name + "' 시험을 골랐어요");
+    });
+    var pf = $("perfForm");
+    if (pf) pf.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var subj = $("perfSubj").value.trim();
+      var title = $("perfTitle").value.trim();
+      var due = $("perfDue").value;
+      if (!title){ toast("수행평가 이름을 적어 주세요"); $("perfTitle").focus(); return; }
+      if (!due){ toast("마감일을 골라 주세요"); $("perfDue").focus(); return; }
+      var p = perfStore();
+      p.items.push({ id: uid(), subject: subj, title: title, due: due, done: false, upd: Date.now() });
+      $("perfSubj").value = ""; $("perfTitle").value = ""; $("perfDue").value = todayKey();
+      saveStore(); renderExam();
+      toast(mmdd(due) + " 마감 수행평가를 넣었어요");
+    });
+    var due = $("perfDue");
+    if (due && !due.value) due.value = todayKey();
+    var strip = $("perfStrip");
+    if (strip) strip.addEventListener("click", function(){ openTab("exam"); });
+  }
+
+  // 두 폰의 시험 범위·수행평가를 항목별로 맞춘다
+  function mergeExamPerf(remote){
+    if (!remote || typeof remote !== "object") return;
+    var e = examStore();
+    var rE = (remote.exam && typeof remote.exam === "object") ? remote.exam : null;
+    if (rE){
+      var rTerms = (rE.terms && typeof rE.terms === "object") ? rE.terms : {};
+      var rTermDel = (rE.termDel && typeof rE.termDel === "object") ? rE.termDel : {};
+      Object.keys(rTermDel).forEach(function(n){
+        var ts = +rTermDel[n] || 0;
+        var local = e.terms[n];
+        if (ts > (+e.termDel[n] || 0) && (!local || ts >= (+local.upd || 0))){
+          delete e.terms[n];
+          e.termDel[n] = ts;
+        }
+      });
+      Object.keys(rTerms).forEach(function(n){
+        var rt = rTerms[n];
+        if (!rt || typeof rt !== "object") return;
+        if (!e.terms[n] && (+e.termDel[n] || 0) >= (+rt.upd || 0)) return;   // 이쪽에서 더 최근에 지운 시험
+        var lt = e.terms[n] || (e.terms[n] = { upd:0, subjects:[], del:{} });
+        delete e.termDel[n];
+        lt.upd = Math.max(+lt.upd || 0, +rt.upd || 0);
+        var rSub = Array.isArray(rt.subjects) ? rt.subjects : [];
+        var rSubDel = (rt.del && typeof rt.del === "object") ? rt.del : {};
+        Object.keys(rSubDel).forEach(function(id){
+          var ts = +rSubDel[id] || 0;
+          var i = idxOf(lt.subjects, id);
+          if (i >= 0 && ts >= (+lt.subjects[i].upd || 0)) lt.subjects.splice(i, 1);
+          lt.del[id] = Math.max(+lt.del[id] || 0, ts);
+        });
+        rSub.forEach(function(it){
+          if (!it || !it.id) return;
+          var id = String(it.id);
+          var inc = { id:id, subject:String(it.subject || ""), scope:String(it.scope || ""), upd:+it.upd || 0 };
+          var i = idxOf(lt.subjects, id);
+          if (i < 0){
+            if ((+lt.del[id] || 0) > inc.upd) return;   // 이쪽에서 더 최근에 지운 과목
+            lt.subjects.push(inc);
+            delete lt.del[id];
+          } else if (inc.upd > (+lt.subjects[i].upd || 0)){
+            lt.subjects[i] = inc;
+          }
+        });
+      });
+    }
+    var rP = (remote.perf && typeof remote.perf === "object") ? remote.perf : null;
+    if (rP){
+      var p = perfStore();
+      var rDel = (rP.del && typeof rP.del === "object") ? rP.del : {};
+      Object.keys(rDel).forEach(function(id){
+        var ts = +rDel[id] || 0;
+        var i = idxOf(p.items, id);
+        if (i >= 0 && ts >= (+p.items[i].upd || 0)) p.items.splice(i, 1);
+        p.del[id] = Math.max(+p.del[id] || 0, ts);
+      });
+      var rItems = Array.isArray(rP.items) ? rP.items : [];
+      rItems.forEach(function(it){
+        if (!it || !it.id) return;
+        var id = String(it.id);
+        var inc = { id:id, subject:String(it.subject || ""), title:String(it.title || ""),
+                    due:String(it.due || ""), done:!!it.done, upd:+it.upd || 0 };
+        var i = idxOf(p.items, id);
+        if (i < 0){
+          if ((+p.del[id] || 0) > inc.upd) return;      // 이쪽에서 더 최근에 지운 수행평가
+          p.items.push(inc);
+          delete p.del[id];
+        } else if (inc.upd > (+p.items[i].upd || 0)){
+          p.items[i] = inc;
+        }
+      });
+    }
+    normalizeExamStore();
   }
 
   /* ================= history ================= */
@@ -2951,7 +3534,9 @@
       planTs: store.planTs || {},
       planDates: store.planDates || {},
       planDateTs: store.planDateTs || {},
-      roadmapTs: store.roadmapTs || 0
+      roadmapTs: store.roadmapTs || 0,
+      exam: { terms: examStore().terms, termDel: examStore().termDel },
+      perf: perfStore()
     };
   }
   function setSyncUI(state){
@@ -3110,6 +3695,7 @@
       store.roadmapTs = rRt;
     }
     // 병합 결과는 저장만 하고 '새 변경'으로 치지 않는다 (계획 시각도 그대로 둔다)
+    mergeExamPerf(remote);
     var cleaned = dropBogusNextWeek();
     persistStore();
     planSnap = JSON.stringify(store.plan);
@@ -3169,26 +3755,30 @@
     renderSchedule();
     renderSched();
     if (!(preserveTyping && editing)) renderList();
+    buildAddCal();
     renderFeedback();
-    renderRoadmap();
+    if (!(preserveTyping && (examEditing || perfEditing))) renderExam();
     renderHistory();
     renderTimerLink();
     paintSets();
     paintTimer();
   }
 
+  function openTab(name){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+      t.classList.toggle("on", t.dataset.tab === name);
+    });
+    $("tab-today").hidden = name !== "today";
+    $("tab-exam").hidden = name !== "exam";
+    $("tab-history").hidden = name !== "history";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (name === "history") renderHistory();
+    if (name === "exam") renderExam();
+  }
+
   function bindTabs(){
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(tab){
-      tab.addEventListener("click", function(){
-        Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){ t.classList.remove("on"); });
-        tab.classList.add("on");
-        var name = tab.dataset.tab;
-        $("tab-today").hidden = name !== "today";
-        $("tab-roadmap").hidden = name !== "roadmap";
-        $("tab-history").hidden = name !== "history";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        if (name === "history") renderHistory();
-      });
+      tab.addEventListener("click", function(){ openTab(tab.dataset.tab); });
     });
   }
 
@@ -3264,6 +3854,7 @@
     bindTimer();
     bindFeedback();
     bindUI();
+    bindExam();
     paintSound();
     if (dropBogusNextWeek()) persistStore();
     renderAll();
