@@ -910,6 +910,7 @@
   var editing = null;           // { id, date } 편집 중인 항목
   var actualEdit = null;        // { id, date } 실제 걸린 시간 입력 중인 항목
   var addDateSel = null;        // 추가할 날짜 선택 ("YYYY-MM-DD" 배열)
+  var addSelTouched = false;    // 달력에서 날짜를 직접 고쳤는지 (처음 누른 날짜는 그 날짜로 바꿔 준다)
   var calYM = null;             // 달력에 보이는 달 { y, m }
 
   function normalizeRec(d){
@@ -1347,6 +1348,7 @@
   }
   function resetAddSel(){
     addDateSel = [viewDate];
+    addSelTouched = false;
     calYM = { y: parseKey(viewDate).getFullYear(), m: parseKey(viewDate).getMonth() };
   }
   function renderWeekNav(){
@@ -1704,10 +1706,18 @@
   }
   function toggleAddDate(key){
     var i = addDateSel.indexOf(key);
+    // 아직 날짜를 직접 고치지 않았으면, 방금 누른 날짜로 바꾼다 (보고 있던 날에까지 같이 넣히지 않게)
+    if (!addSelTouched && i < 0){
+      addDateSel = [key];
+      addSelTouched = true;
+      buildAddCal();
+      return;
+    }
     if (i >= 0){
       if (addDateSel.length === 1){ toast("날짜를 하나는 골라 두세요"); return; }
       addDateSel.splice(i,1);
     } else addDateSel.push(key);
+    addSelTouched = true;
     buildAddCal();
   }
 
@@ -1925,6 +1935,7 @@
     var first = dates.slice().sort()[0];
     goDate(first);
     addDateSel = dates.slice();
+    addSelTouched = false;
     calYM = { y: parseKey(first).getFullYear(), m: parseKey(first).getMonth() };
     renderAll();
   }
@@ -2959,6 +2970,7 @@
     $("calToday").addEventListener("click", function(){
       var tk = todayKey();
       if (addDateSel.indexOf(tk) < 0) addDateSel = [tk];
+      addSelTouched = false;
       goDate(tk);
       calYM = { y: parseKey(tk).getFullYear(), m: parseKey(tk).getMonth() };
       renderAll();
