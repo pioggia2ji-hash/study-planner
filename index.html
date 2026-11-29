@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-app-ver="2026-11-22-v10">
+<html lang="ko" data-app-ver="2026-11-29-v11">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -142,6 +142,38 @@
     font-weight:800;font-size:12px;border-radius:9px;padding:6px 0;cursor:pointer;min-height:32px;
   }
   .dpick.on{background:var(--lav-soft);border-color:#DFD4F2;color:#6B5590;}
+
+  /* ---------- 월 달력 (넣을 날짜) ---------- */
+  .cal-wrap{margin-top:10px;background:#FDF6EE;border:1px solid var(--line);border-radius:14px;padding:10px 10px 8px;}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;}
+  .cal-nav{
+    width:30px;height:30px;border:1px solid var(--line2);background:#fff;border-radius:9px;
+    color:#A87C5E;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;line-height:1;
+  }
+  .cal-title{font-size:13.5px;font-weight:800;color:#6B5A4C;letter-spacing:-.01em;}
+  .cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:4px;}
+  .cal-dow span{text-align:center;font-size:10.5px;font-weight:800;color:#B39B88;}
+  .cal-dow span:first-child{color:#D08A79;}
+  .cal-dow span:last-child{color:#8FA9C4;}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+  .cal-cell{
+    position:relative;border:0;background:transparent;color:#7A6A5C;font-family:inherit;
+    font-size:12.5px;font-weight:700;border-radius:9px;min-height:34px;cursor:pointer;padding:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cal-cell.empty{pointer-events:none;}
+  .cal-cell.sun{color:#C4735F;}
+  .cal-cell.sat{color:#7997B5;}
+  .cal-cell.today{box-shadow:inset 0 0 0 1.5px var(--peach);}
+  .cal-cell.viewing{background:#FFF3E6;color:#A9663F;}
+  .cal-cell.on{background:linear-gradient(160deg,#EE9B84,#E2876F);color:#fff;box-shadow:0 3px 8px rgba(226,135,111,.28);}
+  .cal-cell .cal-dot{
+    position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+    width:4px;height:4px;border-radius:50%;background:var(--mint);opacity:.9;
+  }
+  .cal-cell.on .cal-dot{background:#fff;}
+  .cal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap;}
+  .cal-sel{font-size:11.5px;font-weight:800;color:#A87C5E;}
 
   /* ---------- cards ---------- */
   .card{
@@ -533,9 +565,20 @@
         <button class="minchip" type="button" data-min="40">40분</button>
         <button class="minchip" type="button" data-min="60">60분</button>
       </div>
-      <div class="daypick-wrap" id="addDaysWrap">
-        <span class="daypick-label">넣을 요일</span>
-        <div class="daypick" id="addDays" role="group" aria-label="추가할 요일"></div>
+      <div class="cal-wrap" id="addDaysWrap">
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="지난달 보기">◀</button>
+          <span class="cal-title" id="calTitle">—</span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="다음달 보기">▶</button>
+        </div>
+        <div class="cal-dow" aria-hidden="true">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="cal-grid" id="calGrid" role="group" aria-label="할 일을 넣을 날짜 선택"></div>
+        <div class="cal-foot">
+          <span class="cal-sel" id="calSelText">넣을 날짜: —</span>
+          <button class="mini" id="calToday" type="button">오늘로</button>
+        </div>
       </div>
       <div class="row-between" style="margin-top:10px;">
         <span class="hint" id="listHint" style="margin:0;"></span>
@@ -727,31 +770,19 @@
     if (!it) return 0;
     return clamp(Math.round(+it.mins || +it.targetMin || 0), 0, 300);
   }
-  function packTimer(){ return mk("timer","⏱️","20분 타이머 켜고 시작","속도 감각 훈련 · 한 세트라도 끝까지",20); }
-  function packMathReview(){ return mk("math","📐","수학 복습·오답","공통수학1 + 마플 순열·조합 40분 · 틀린 문제만 다시",40); }
-  function packMathWeeknight(){ return mk("math","📐","수학 (은쌤수학 5~8시 · 숙제/오답)","학원 다녀와서 숙제·오답 정리 20분",20); }
-  function packMathSat(){ return mk("math","📐","수학 (은쌤수학 12~3시)","학원 숙제·오답 정리 · 귀가 후 20분",20); }
-  function packKoreanWeekday(){ return mk("korean","📖","국어 평일 20분","고전운문 어휘·해석 + 비문학 1지문",20); }
-  function packKoreanSat(){ return mk("korean","📖","국어 (탑학원 3~5시)","수업 정리 + 어휘 10개",20); }
-  function packKoreanSun(){ return mk("korean","📖","국어 (탑학원 12~2시)","수업 정리 + 비문학 1지문",20); }
-  function packEnglish(){ return mk("english","🔤","영어 문법·고1 모고 30분","문법 개념 1파트 + 고1 모고 독해 3~4지문 시간 재기",30); }
-  function packScience(){ return mk("science","🔬","과학 EBS 통합과학1 35분","1강 듣고 용어 정리까지",35); }
-  function packHistory(){ return mk("history","🏛️","한국사 30분","EBS·기본서 1단원 흐름 잡기",30); }
-
-  function defaultPlanFor(dow){
-    switch (+dow){
-      case 1: case 3:
-        return [packTimer(), packMathReview(), packKoreanWeekday(), packEnglish(), packScience()];
-      case 2: case 4:
-        return [packTimer(), packMathWeeknight(), packKoreanWeekday()];
-      case 5:
-        return [packTimer(), packMathReview(), packKoreanWeekday(), packEnglish()];
-      case 6:
-        return [packTimer(), packMathSat(), packKoreanSat()];
-      default:
-        return [packTimer(), packMathReview(), packKoreanSun(), packHistory()];
-    }
+  /* ---- 매일 기본 학습 항목 (2026-11-29 지현 님 요청: 이 네 가지만) ----
+     요일마다 같은 네 가지를 보여 준다. id는 그대로 두어 지난 기록(days)의 체크·통계가
+     끊기지 않게 한다. 날짜별로 더 넣은 할 일은 store.planDates[날짜]에 따로 쌓인다. */
+  var DAILY_ITEMS = [
+    { id:"cmwrrgcqc7i48", emoji:"📚", title:"피클 국어 모고", note:"고3",                     mins:0  },
+    { id:"cmwrrft05fx8d", emoji:"🔤", title:"피클 영어 모고", note:"고3 영어",                mins:0  },
+    { id:"cmwjd9t5vr9px", emoji:"🌏", title:"듀오링고",       note:"쉬는시간이나 남은 시간 틈틈히", mins:20 },
+    { id:"english20",     emoji:"🔤", title:"영어 20분",      note:"",                        mins:20 }
+  ];
+  function dailyPlan(){
+    return DAILY_ITEMS.map(function(it){ return mk(it.id, it.emoji, it.title, it.note, it.mins); });
   }
+  function defaultPlanFor(dow){ return dailyPlan(); }
 
   var ROADMAP = [
     { key:"s1", tag:"1단계", cls:"s1", title:"습관 · 속도 잡기", period:"2026년 11월 ~ 12월",
@@ -878,7 +909,8 @@
   var weekOffset = 0;           // 지금 보고 있는 주 (0 = 이번 주 월~일, -1 = 지난주)
   var editing = null;           // { id, date } 편집 중인 항목
   var actualEdit = null;        // { id, date } 실제 걸린 시간 입력 중인 항목
-  var addDaysSel = null;        // 추가할 요일 선택
+  var addDateSel = null;        // 추가할 날짜 선택 ("YYYY-MM-DD" 배열)
+  var calYM = null;             // 달력에 보이는 달 { y, m }
 
   function normalizeRec(d){
     if (!d || typeof d !== "object") return d;
@@ -898,7 +930,7 @@
     });
   }
   function freshStore(){
-    var s = { ver:3, plan:{}, days:{}, roadmap:{}, planTs:{}, roadmapTs:0 };
+    var s = { ver:3, plan:{}, days:{}, roadmap:{}, planTs:{}, roadmapTs:0, planDates:{}, planDateTs:{} };
     DAY_ORDER.forEach(function(d){ s.plan[d] = defaultPlanFor(d); });
     return s;
   }
@@ -914,6 +946,11 @@
           var s = freshStore();
           s.roadmap = (p.roadmap && typeof p.roadmap === "object") ? p.roadmap : {};
           s.planTs = (p.planTs && typeof p.planTs === "object") ? p.planTs : {};
+          s.planDates = (p.planDates && typeof p.planDates === "object") ? p.planDates : {};
+          s.planDateTs = (p.planDateTs && typeof p.planDateTs === "object") ? p.planDateTs : {};
+          Object.keys(s.planDates).forEach(function(k){
+            s.planDates[k] = Array.isArray(s.planDates[k]) ? cloneItems(s.planDates[k]) : [];
+          });
           s.roadmapTs = +p.roadmapTs || 0;
           DAY_ORDER.forEach(function(d){
             s.plan[d] = Array.isArray(p.plan[d]) ? cloneItems(p.plan[d]) : defaultPlanFor(d);
@@ -990,7 +1027,23 @@
     if (!Array.isArray(p)){ p = defaultPlanFor(dow); store.plan[dow] = p; }
     return p;
   }
-  function planLen(dow){ return planOf(dow).length; }
+  // 그 날짜에 실제로 보여 줄 목록 — 요일 기본 목록 + 그 날짜에만 넣은 할 일
+  function datePlan(date){
+    var m = store.planDates && store.planDates[date];
+    return Array.isArray(m) ? m : null;
+  }
+  function itemsFor(date){
+    var base = planOf(dowOf(date));
+    var extra = datePlan(date);
+    if (!extra || !extra.length) return base.slice();
+    var out = base.slice();
+    extra.forEach(function(it){
+      var i = idxOf(out, it.id);
+      if (i >= 0) out[i] = it; else out.push(it);
+    });
+    return out;
+  }
+  function planLen(date){ return itemsFor(date).length; }
   function idxOf(arr, id){ for (var i=0;i<arr.length;i++){ if (arr[i].id === id) return i; } return -1; }
   function daysOfItem(id){
     var out = [];
@@ -1021,11 +1074,11 @@
     saveStore();
     return min;
   }
-  function countDone(k, dow){
+  function countDone(k){
     var r = store.days[k];
     if (!r || !r.done) return 0;
     var n = 0;
-    planOf(dow).forEach(function(it){ if (r.done[it.id]) n++; });
+    itemsFor(k).forEach(function(it){ if (r.done[it.id]) n++; });
     return n;
   }
   function anyDone(k){
@@ -1109,14 +1162,15 @@
       applyAcState();
     });
   }
+  // 오늘 화면에서 항목 아래에 한 줄로 붙는 힌트 (없으면 표시하지 않는다)
+  var DAILY_HINTS = {
+    cmwrrgcqc7i48: "피클 국어 모의고사 한 회분 — 시간 재고 끝까지",
+    cmwrrft05fx8d: "피클 영어 모의고사 — 독해부터 한 회분",
+    cmwjd9t5vr9px: "쉬는 시간·남는 시간에 5분씩 쪼개서 — 하루 20분 채우기",
+    english20:     "20분 타이머 한 세트 — 여기까지만 해도 충분"
+  };
   function todayHint(it, dow){
-    var list = ACADEMY[dow] || [];
-    var mathAc = list.some(function(a){ return a.s.indexOf("수학") === 0; });
-    if (it.id === "math") return mathAc ? "오늘은 수학학원 가는 날 → 숙제·오답만 하고 끝내요" : "오늘은 학원 없는 날 → 복습 40분 채우기";
-    if (it.id === "science") return "EBS 통합과학1 — 1강만, 용어 정리까지";
-    if (it.id === "english") return "문법 1파트 + 고1 모고 독해 3~4지문, 시간 재면서";
-    if (it.id === "history") return "주 1회 한국사 — 1단원 흐름만 잡기";
-    return "";
+    return DAILY_HINTS[it.id] || "";
   }
 
   /* ================= 중3 전환기·고입 일정 ================= */
@@ -1241,7 +1295,7 @@
     $("weekdayPill").textContent = academyPill(selDow);
 
     var td = todayDow();
-    var tDone = countDone(todayKey(), td), tLen = planLen(td);
+    var tDone = countDone(todayKey()), tLen = planLen(todayKey());
     $("todayRate").textContent = tLen ? Math.round(tDone/tLen*100) + "%" : "0%";
 
     // 선택한 주(월~일) 달성률 — 기록이 있는 날 기준
@@ -1251,9 +1305,9 @@
       var wd = addDays(ws, i);
       var kk = dateKey(wd);
       if (!store.days[kk]) continue;
-      var dow = wd.getDay(), len = planLen(dow);
+      var len = planLen(kk);
       if (!len) continue;
-      sumTotal += len; sumDone += countDone(kk, dow);
+      sumTotal += len; sumDone += countDone(kk);
     }
     $("weekRate").textContent = sumTotal ? Math.round(sumDone/sumTotal*100) + "%" : "0%";
     $("weekRateLabel").textContent = weekTagText(weekOffset) + " 달성률";
@@ -1271,7 +1325,7 @@
     viewDate = (sel === "all") ? dateForDow(todayDow()) : dateForDow(+sel);
     editing = null;
     actualEdit = null;
-    addDaysSel = (sel === "all") ? null : [+sel];
+    resetAddSel();
     renderAll();
   }
   function setWeek(off){
@@ -1279,8 +1333,21 @@
     if (viewSel !== "all") viewDate = dateForDow(+viewSel);
     editing = null;
     actualEdit = null;
+    resetAddSel();
     renderAll();
     toast(weekTagText(weekOffset) + " · " + weekRangeText(weekOffset));
+  }
+  // 달력에서 고른 날짜(또는 추가한 날짜)로 화면을 옮긴다
+  function goDate(k){
+    viewDate = k;
+    viewSel = dowOf(k);
+    weekOffset = Math.round((mondayOf(parseKey(k)) - mondayOf(new Date())) / 604800000);
+    editing = null;
+    actualEdit = null;
+  }
+  function resetAddSel(){
+    addDateSel = [viewDate];
+    calYM = { y: parseKey(viewDate).getFullYear(), m: parseKey(viewDate).getMonth() };
   }
   function renderWeekNav(){
     var cur = weekOffset === 0;
@@ -1340,14 +1407,14 @@
     $("dayProg").style.display = isAll ? "none" : "";
     $("listHint").textContent = isAll
       ? "요일을 고르면 그날 화면에서 항목을 고치고 체크할 수 있어요."
-      : "✎ 고치기 · ✕ 지우기 (요일별로 저장)";
+      : "✎ 고치기 · ✕ 지우기 — 요일 계획은 모든 주에, 달력에서 넣은 할 일은 그 날짜에만";
 
     if (isAll){ renderWeek(host); return; }
 
     var dow = +viewSel;
-    var items = planOf(dow);
+    var items = itemsFor(viewDate);
     var isToday = viewDate === todayKey();
-    var doneN = countDone(viewDate, dow);
+    var doneN = countDone(viewDate);
 
     $("listTitle").textContent = isToday ? "오늘의 학습 체크리스트" : (mmdd(viewDate) + " (" + DOW[dow] + ") 학습 체크리스트");
     $("listSummary").textContent = doneN + "/" + items.length;
@@ -1361,19 +1428,19 @@
     if (!items.length){
       var e = document.createElement("div");
       e.className = "empty";
-      e.textContent = DOW[dow] + "요일에 할 일이 없어요. 아래에서 추가하거나 '기본 목록으로'를 눌러 주세요.";
+      e.textContent = DOW[dow] + "요일에 할 일이 없어요. 달력에서 날짜를 골라 추가해 보세요.";
       host.appendChild(e);
     }
-    buildAddDays();
+    buildAddCal();
   }
 
   function renderWeek(host){
     var totalDone = 0, totalLen = 0;
     DAY_ORDER.forEach(function(dow){
       var date = dateForDow(dow);
-      var items = planOf(dow);
+      var items = itemsFor(date);
       var isToday = date === todayKey();
-      var doneN = countDone(date, dow);
+      var doneN = countDone(date);
       totalDone += doneN; totalLen += items.length;
 
       var box = document.createElement("div");
@@ -1424,7 +1491,7 @@
     li.dataset.id = it.id;
 
     if (editing && editing.id === it.id && editing.date === date){
-      li.appendChild(buildEditor(it, dow));
+      li.appendChild(buildEditor(it, date));
       return li;
     }
 
@@ -1493,7 +1560,7 @@
     var bd = document.createElement("button");
     bd.className = "tool"; bd.type = "button"; bd.textContent = "✕";
     bd.setAttribute("aria-label", "삭제: " + it.title);
-    bd.addEventListener("click", function(){ deleteItem(dow, it.id); });
+    bd.addEventListener("click", function(){ deleteItem(date, it.id); });
     tools.appendChild(be); tools.appendChild(bd);
 
     li.appendChild(chk); li.appendChild(body); li.appendChild(tools);
@@ -1573,32 +1640,80 @@
     return row;
   }
 
-  function buildAddDays(){
-    var box = $("addDays");
-    box.innerHTML = "";
-    var cur = (viewSel === "all") ? todayDow() : +viewSel;
-    if (!Array.isArray(addDaysSel) || !addDaysSel.length) addDaysSel = [cur];
-    DAY_ORDER.forEach(function(dow){
-      var on = addDaysSel.indexOf(dow) >= 0;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "dpick" + (on ? " on" : "");
-      b.textContent = DOW[dow];
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.setAttribute("aria-label", DOW[dow] + "요일에 추가");
-      b.addEventListener("click", function(){
-        var i = addDaysSel.indexOf(dow);
-        if (i >= 0){
-          if (addDaysSel.length === 1) return;
-          addDaysSel.splice(i,1);
-        } else addDaysSel.push(dow);
-        buildAddDays();
-      });
-      box.appendChild(b);
-    });
+  /* ---- 넣을 날짜 고르기: 월 달력 ---- */
+  function calKey(y, m, d){ return y + "-" + pad(m+1) + "-" + pad(d); }
+  function calMonthShown(){
+    if (!calYM){
+      var d = parseKey(viewDate);
+      calYM = { y: d.getFullYear(), m: d.getMonth() };
+    }
+    return calYM;
+  }
+  function selDatesText(){
+    if (!Array.isArray(addDateSel) || !addDateSel.length) return "—";
+    return addDateSel.slice().sort().map(function(k){
+      return mmdd(k) + "(" + DOW[dowOf(k)] + ")";
+    }).join(" · ");
+  }
+  function buildAddCal(){
+    var grid = $("calGrid");
+    if (!grid) return;
+    if (!Array.isArray(addDateSel) || !addDateSel.length) addDateSel = [viewDate];
+    var ym = calMonthShown();
+    $("calTitle").textContent = ym.y + "년 " + (ym.m+1) + "월";
+    grid.innerHTML = "";
+    var first = new Date(ym.y, ym.m, 1);
+    var pad0 = first.getDay();                       // 일요일 시작
+    var last = new Date(ym.y, ym.m+1, 0).getDate();
+    var cells = Math.ceil((pad0 + last)/7)*7;
+    for (var i=0;i<cells;i++){
+      var dayN = i - pad0 + 1;
+      if (dayN < 1 || dayN > last){
+        var sp = document.createElement("span");
+        sp.className = "cal-cell empty";
+        grid.appendChild(sp);
+        continue;
+      }
+      grid.appendChild(calCell(ym, dayN));
+    }
+    $("calSelText").textContent = "넣을 날짜: " + selDatesText();
+  }
+  function calCell(ym, dayN){
+    var key = calKey(ym.y, ym.m, dayN);
+    var dow = dowOf(key);
+    var on = addDateSel.indexOf(key) >= 0;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cal-cell" + (dow === 0 ? " sun" : "") + (dow === 6 ? " sat" : "") +
+      (key === todayKey() ? " today" : "") +
+      (key === viewDate && !on ? " viewing" : "") + (on ? " on" : "");
+    b.textContent = String(dayN);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var label = (ym.m+1) + "월 " + dayN + "일 " + DOW[dow] + "요일" + (on ? " · 선택됨" : "");
+    var extra = datePlan(key);
+    if (extra && extra.length){
+      var dot = document.createElement("i");
+      dot.className = "cal-dot";
+      dot.setAttribute("aria-hidden", "true");
+      b.appendChild(dot);
+      label += " · 이 날에 따로 넣은 할 일 " + extra.length + "개";
+    }
+    b.setAttribute("aria-label", label);
+    b.addEventListener("click", function(){ toggleAddDate(key); });
+    return b;
+  }
+  function toggleAddDate(key){
+    var i = addDateSel.indexOf(key);
+    if (i >= 0){
+      if (addDateSel.length === 1){ toast("날짜를 하나는 골라 두세요"); return; }
+      addDateSel.splice(i,1);
+    } else addDateSel.push(key);
+    buildAddCal();
   }
 
-  function buildEditor(it, dow){
+  function buildEditor(it, date){
+    var dow = dowOf(date);
+    var inDate = !!(datePlan(date) && idxOf(datePlan(date), it.id) >= 0);
     var wrap = document.createElement("div");
     wrap.className = "editor";
     wrap.style.flex = "1";
@@ -1663,37 +1778,47 @@
     nt.setAttribute("aria-label","설명(선택)");
     nt.placeholder = "설명 (선택)";
 
-    var sel = daysOfItem(it.id);
-    if (!sel.length) sel = [dow];
+    var sel = inDate ? [] : daysOfItem(it.id);
+    if (!inDate && !sel.length) sel = [dow];
 
     var dWrap = document.createElement("div");
     dWrap.className = "daypick-wrap";
     dWrap.style.marginTop = "0";
-    var dLab = document.createElement("span");
-    dLab.className = "daypick-label"; dLab.textContent = "요일";
-    var dpick = document.createElement("div");
-    dpick.className = "daypick";
-    DAY_ORDER.forEach(function(d){
-      var on = sel.indexOf(d) >= 0;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "dpick" + (on ? " on" : "");
-      b.textContent = DOW[d];
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.setAttribute("aria-label", DOW[d] + "요일에 넣기");
-      b.addEventListener("click", function(){
-        var i = sel.indexOf(d);
-        if (i >= 0){
-          if (sel.length === 1) return;
-          sel.splice(i,1);
-        } else sel.push(d);
-        var nowOn = sel.indexOf(d) >= 0;
-        b.classList.toggle("on", nowOn);
-        b.setAttribute("aria-pressed", nowOn ? "true" : "false");
+    if (inDate){
+      // 달력에서 그 날짜에만 넣은 할 일 — 요일 반복이 아니므로 날짜를 보여만 준다
+      var dLab0 = document.createElement("span");
+      dLab0.className = "daypick-label"; dLab0.textContent = "넣은 날짜";
+      var dNote = document.createElement("span");
+      dNote.className = "hint"; dNote.style.margin = "0";
+      dNote.textContent = mmdd(date) + "(" + DOW[dow] + ") 하루만 — 다른 날은 그대로 둔다";
+      dWrap.appendChild(dLab0); dWrap.appendChild(dNote);
+    } else {
+      var dLab = document.createElement("span");
+      dLab.className = "daypick-label"; dLab.textContent = "요일";
+      var dpick = document.createElement("div");
+      dpick.className = "daypick";
+      DAY_ORDER.forEach(function(d){
+        var on = sel.indexOf(d) >= 0;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "dpick" + (on ? " on" : "");
+        b.textContent = DOW[d];
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-label", DOW[d] + "요일에 넣기");
+        b.addEventListener("click", function(){
+          var i = sel.indexOf(d);
+          if (i >= 0){
+            if (sel.length === 1) return;
+            sel.splice(i,1);
+          } else sel.push(d);
+          var nowOn = sel.indexOf(d) >= 0;
+          b.classList.toggle("on", nowOn);
+          b.setAttribute("aria-pressed", nowOn ? "true" : "false");
+        });
+        dpick.appendChild(b);
       });
-      dpick.appendChild(b);
-    });
-    dWrap.appendChild(dLab); dWrap.appendChild(dpick);
+      dWrap.appendChild(dLab); dWrap.appendChild(dpick);
+    }
 
     var r2 = document.createElement("div");
     r2.className = "row";
@@ -1706,11 +1831,17 @@
     ok.addEventListener("click", function(){
       var title = inp.value.trim();
       if (!title){ toast("할 일 이름을 적어 주세요"); inp.focus(); return; }
-      if (!sel.length){ toast("요일을 하나 이상 골라 주세요"); return; }
-      updateItem(it.id, {
-        emoji: chosen, title: title, note: nt.value.trim(),
-        mins: clamp(parseInt(mins.value,10) || 0, 0, 300)
-      }, sel.slice());
+      var minsV = clamp(parseInt(mins.value,10) || 0, 0, 300);
+      if (inDate){
+        updateDateItem(date, it.id, {
+          emoji: chosen, title: title, note: nt.value.trim(), mins: minsV
+        });
+      } else {
+        if (!sel.length){ toast("요일을 하나 이상 골라 주세요"); return; }
+        updateItem(it.id, {
+          emoji: chosen, title: title, note: nt.value.trim(), mins: minsV
+        }, sel.slice());
+      }
       editing = null;
       saveStore();
       renderAll();
@@ -1739,6 +1870,15 @@
     });
   }
 
+  function updateDateItem(date, id, patch){
+    var list = store.planDates[date];
+    if (!Array.isArray(list)) return;
+    var i = idxOf(list, id);
+    if (i < 0) return;
+    list[i] = mk(id, patch.emoji, patch.title, patch.note, patch.mins);
+    store.planDateTs[date] = Date.now();
+  }
+
   function toggleItem(date, id){
     var r = rec(date, true);
     if (r.done[id]) delete r.done[id];
@@ -1751,23 +1891,41 @@
   function softFeedback(){
     if (navigator.vibrate) { try{ navigator.vibrate(18); }catch(e){} }
   }
-  function deleteItem(dow, id){
-    var arr = planOf(dow), i = idxOf(arr, id);
-    if (i < 0) return;
-    var it = arr[i];
-    if (!confirm("'" + it.title + "' 항목을 " + DOW[dow] + "요일 목록에서 지울까요?\n(다른 요일 목록은 그대로 둡니다)")) return;
-    arr.splice(i, 1);
+  function deleteItem(date, id){
+    var dow = dowOf(date);
+    var extra = datePlan(date);
+    var xi = extra ? idxOf(extra, id) : -1;
+    var arr = planOf(dow), bi = idxOf(arr, id);
+    if (xi < 0 && bi < 0) return;
+    var it = (xi >= 0) ? extra[xi] : arr[bi];
+    var msg = (xi >= 0)
+      ? "'" + it.title + "' 항목을 " + mmdd(date) + " 목록에서 지울까요?\n(그 날짜에만 넣은 할 일이라 다른 날은 그대로 둡니다)"
+      : "'" + it.title + "' 항목을 " + DOW[dow] + "요일 목록에서 지울까요?\n(다른 요일 목록은 그대로 둡니다)";
+    if (!confirm(msg)) return;
+    if (xi >= 0){
+      extra.splice(xi, 1);
+      store.planDateTs[date] = Date.now();
+    }
+    if (bi >= 0) arr.splice(bi, 1);
     saveStore();
     renderAll();
-    toast("지웠어요. '기본 목록으로' 누르면 되돌아와요");
+    toast(xi >= 0 ? "지웠어요" : "지웠어요. '기본 목록으로' 누르면 되돌아와요");
   }
-  function addItem(title, mins, days){
+  // 달력에서 고른 날짜들에 할 일을 넣는다 (그 날짜에만 — 다른 주 같은 요일은 그대로)
+  function addItem(title, mins, dates){
     var id = uid();
-    days.forEach(function(dow){
-      planOf(dow).push(mk(id, "📝", title, "", clamp(mins||0, 0, 300)));
+    var now = Date.now();
+    dates.forEach(function(date){
+      var list = store.planDates[date];
+      if (!Array.isArray(list)) list = store.planDates[date] = [];
+      list.push(mk(id, "📝", title, "", clamp(mins||0, 0, 300)));
+      store.planDateTs[date] = now;
     });
     saveStore();
-    addDaysSel = (viewSel === "all") ? null : [+viewSel];
+    var first = dates.slice().sort()[0];
+    goDate(first);
+    addDateSel = dates.slice();
+    calYM = { y: parseKey(first).getFullYear(), m: parseKey(first).getMonth() };
     renderAll();
   }
   function resetList(){
@@ -2157,7 +2315,7 @@
   function renderTimerLink(){
     var sel = $("tLink");
     if (!sel) return;
-    var items = planOf(todayDow());
+    var items = itemsFor(todayKey());
     if (timer.linkId && idxOf(items, timer.linkId) < 0 && !timer.running){
       timer.linkId = ""; timer.linkDate = ""; saveTimer();
     }
@@ -2204,11 +2362,10 @@
     if (!id){ toast("먼저 '연결할 할 일'을 골라 주세요"); return; }
     if (elapsedSec() < 30){ toast("시작을 눌러 시간을 재고 나서 기록해 주세요"); return; }
     var k = timer.linkDate || todayKey();
-    var dow = dowOf(k);
-    var items = planOf(dow);
+    var items = itemsFor(k);
     var i = idxOf(items, id);
     if (i < 0){
-      k = todayKey(); dow = todayDow(); items = planOf(dow); i = idxOf(items, id);
+      k = todayKey(); items = itemsFor(k); i = idxOf(items, id);
     }
     if (i < 0){ toast("연결한 할 일을 찾지 못했어요. 다시 골라 주세요"); timer.linkId = ""; renderAll(); return; }
     var it = items[i];
@@ -2246,7 +2403,7 @@
         timer.running = false; timer.endAt = 0;
         stopTick();
         if (timer.linkId){
-          var items = planOf(todayDow());
+          var items = itemsFor(todayKey());
           var i = idxOf(items, timer.linkId);
           var tgt = i >= 0 ? targetOf(items[i]) : 0;
           if (tgt){
@@ -2320,8 +2477,8 @@
     $("celCheck").addEventListener("click", function(){
       $("celebrate").hidden = true;
       if (timer.linkId){ recordTimerCompletion(); return; }
-      var td = todayDow(), k = todayKey();
-      if (idxOf(planOf(td), "timer") < 0){ toast("오늘 요일 계획에 타이머 항목이 없어요"); return; }
+      var k = todayKey();
+      if (idxOf(itemsFor(k), "timer") < 0){ toast("오늘 계획에는 타이머 항목이 없어요"); return; }
       if (isDone(k, "timer")){ toast("타이머 항목은 이미 체크돼 있어요"); return; }
       var r = rec(k, true);
       r.done["timer"] = true;
@@ -2401,8 +2558,8 @@
       var k = dateKey(d);
       var dow = d.getDay();
       var has = !!store.days[k];
-      var total = has ? planLen(dow) : 0;
-      var done = has ? countDone(k, dow) : 0;
+      var total = has ? planLen(k) : 0;
+      var done = has ? countDone(k) : 0;
       var pct = total ? Math.round(done/total*100) : 0;
       if (has && total){ sum += pct; cnt++; }
 
@@ -2531,6 +2688,8 @@
       days: store.days,
       roadmap: store.roadmap,
       planTs: store.planTs || {},
+      planDates: store.planDates || {},
+      planDateTs: store.planDateTs || {},
       roadmapTs: store.roadmapTs || 0
     };
   }
@@ -2647,6 +2806,18 @@
       if (Array.isArray(rp) && (rt > lt || (!rt && !lt))){
         store.plan[d] = cloneItems(rp);
         store.planTs[d] = rt;
+      }
+    });
+    var rPD = (remote.planDates && typeof remote.planDates === "object") ? remote.planDates : {};
+    var rPDTs = (remote.planDateTs && typeof remote.planDateTs === "object") ? remote.planDateTs : {};
+    store.planDates = store.planDates || {};
+    store.planDateTs = store.planDateTs || {};
+    Object.keys(rPD).forEach(function(k){
+      if (!Array.isArray(rPD[k])) return;
+      var rt2 = +rPDTs[k] || 0, lt2 = +store.planDateTs[k] || 0;
+      if (rt2 > lt2){
+        store.planDates[k] = cloneItems(rPD[k]);   // 빈 배열이면 그 날에만 넣은 할 일을 지운 것
+        store.planDateTs[k] = rt2;
       }
     });
     var rDays = remote.days || {};
@@ -2774,6 +2945,24 @@
     $("wkPrev").addEventListener("click", function(){ setWeek(weekOffset - 1); });
     $("wkNext").addEventListener("click", function(){ setWeek(weekOffset + 1); });
     $("wkNow").addEventListener("click", function(){ if (weekOffset !== 0) setWeek(0); });
+    // 달력 달 이동·오늘로
+    $("calPrev").addEventListener("click", function(){
+      calMonthShown();
+      calYM = { y: (calYM.m === 0 ? calYM.y - 1 : calYM.y), m: (calYM.m + 11) % 12 };
+      buildAddCal();
+    });
+    $("calNext").addEventListener("click", function(){
+      calMonthShown();
+      calYM = { y: (calYM.m === 11 ? calYM.y + 1 : calYM.y), m: (calYM.m + 1) % 12 };
+      buildAddCal();
+    });
+    $("calToday").addEventListener("click", function(){
+      var tk = todayKey();
+      if (addDateSel.indexOf(tk) < 0) addDateSel = [tk];
+      goDate(tk);
+      calYM = { y: parseKey(tk).getFullYear(), m: parseKey(tk).getMonth() };
+      renderAll();
+    });
     Array.prototype.forEach.call(document.querySelectorAll("#addMinChips .minchip"), function(b){
       b.addEventListener("click", function(){
         var cur = parseInt($("addMins").value, 10) || 0;
@@ -2788,12 +2977,14 @@
       var t = $("addTitle").value.trim();
       if (!t){ toast("할 일을 적어 주세요"); $("addTitle").focus(); return; }
       var mins = clamp(parseInt($("addMins").value,10) || 0, 0, 300);
-      var days = (Array.isArray(addDaysSel) && addDaysSel.length) ? addDaysSel.slice() : [todayDow()];
-      addItem(t, mins, days);
+      var dates = (Array.isArray(addDateSel) && addDateSel.length) ? addDateSel.slice() : [viewDate];
+      addItem(t, mins, dates);
       $("addTitle").value = ""; $("addMins").value = "";
       paintAddMinChips();
-      var names = days.map(function(d){ return DOW[d]; }).join("·");
-      toast(names + "요일에 추가했어요" + (mins ? " (목표 " + mins + "분)" : ""));
+      var when = (dates.length === 1)
+        ? mmdd(dates[0]) + "(" + DOW[dowOf(dates[0])] + ")에"
+        : dates.slice().sort().map(mmdd).join("·") + " " + dates.length + "일에";
+      toast(when + " 추가했어요" + (mins ? " (목표 " + mins + "분)" : ""));
     });
     $("btnResetList").addEventListener("click", resetList);
   }
