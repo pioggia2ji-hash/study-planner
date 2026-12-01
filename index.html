@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-app-ver="2026-12-01-v14">
+<html lang="ko" data-app-ver="2026-12-01-v15">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -293,6 +293,12 @@
   .dchip.all{flex:0 0 46px;}
   .dchip.all .dl{font-size:12px;}
   .dchip .db.date{color:var(--faint);font-weight:700;letter-spacing:0;}
+  /* 그 날짜에만 넣은 할 일 개수 — 위 요일 칩에서 한눈에 */
+  .dchip .dx{
+    display:inline-block;margin-left:2px;padding:0 3px;border-radius:999px;
+    background:var(--mint);color:#fff;font-size:8.5px;font-weight:900;line-height:1.35;letter-spacing:-.02em;
+  }
+  .dchip.on .dx{background:var(--accent-ink);}
 
   /* ---------- week nav ---------- */
   .weeknav{display:flex;align-items:center;gap:6px;margin:0 0 8px;}
@@ -372,6 +378,21 @@
   .cal-legend b{color:var(--star);font-weight:900;}
   .cal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap;}
   .cal-sel{font-size:11.5px;font-weight:800;color:var(--label);}
+  .cal-addview{
+    border:1px dashed var(--line2);background:#fff;color:var(--accent-ink);font-family:inherit;
+    font-weight:800;font-size:11px;border-radius:999px;padding:4px 9px;cursor:pointer;line-height:1.4;min-height:26px;
+  }
+  .cal-addview[hidden]{display:none;}
+  /* 목록에서 '이 날짜에만 넣은 할 일' 표시 */
+  .it-tag{
+    display:inline-block;margin-right:4px;padding:0 5px;border-radius:999px;
+    background:var(--mint-soft);color:var(--mint-ink);font-size:9.5px;font-weight:800;
+    vertical-align:1px;letter-spacing:-.02em;
+  }
+  .wk-x{
+    display:inline-block;margin-left:4px;padding:0 5px;border-radius:999px;
+    background:var(--mint-soft);color:var(--mint-ink);font-size:10px;font-weight:800;
+  }
 
   /* ---------- cards ---------- */
   .card{
@@ -864,6 +885,7 @@
         <div class="cal-grid" id="calGrid" role="group" aria-label="할 일을 넣을 날짜 선택"></div>
         <div class="cal-foot">
           <span class="cal-sel" id="calSelText">넣을 날짜: —</span>
+          <button class="cal-addview" id="calAddView" type="button" hidden>보고 있는 날도 넣기</button>
           <span class="cal-legend"><b>★</b> 계획 100%</span>
           <button class="mini" id="calToday" type="button">오늘로</button>
         </div>
@@ -1285,8 +1307,18 @@
       return mk(String(it.id||uid()), it.emoji||"📝", it.title||"할 일", it.note||"", targetOf(it));
     });
   }
+  /* 날짜별로 넣은 할 일(planDates)은 항목마다 마지막으로 바뀐 시각(upd)을 함께 둔다.
+     두 폰이 합칠 때 같은 항목은 더 최근에 바꾼 쪽을 남기기 위해서다. */
+  function cloneDateItems(arr){
+    return (arr||[]).map(function(it){
+      var x = mk(String(it.id||uid()), it.emoji||"📝", it.title||"할 일", it.note||"", targetOf(it));
+      var u = +it.upd || 0;
+      if (u) x.upd = u;
+      return x;
+    });
+  }
   function freshStore(){
-    var s = { ver:3, plan:{}, days:{}, roadmap:{}, planTs:{}, roadmapTs:0, planDates:{}, planDateTs:{},
+    var s = { ver:3, plan:{}, days:{}, roadmap:{}, planTs:{}, roadmapTs:0, planDates:{}, planDateTs:{}, planDateDel:{},
               exam:{ terms:{}, termDel:{}, cur:"" }, perf:{ items:[], del:{} } };
     DAY_ORDER.forEach(function(d){ s.plan[d] = defaultPlanFor(d); });
     return s;
@@ -1305,10 +1337,16 @@
           s.planTs = (p.planTs && typeof p.planTs === "object") ? p.planTs : {};
           s.planDates = (p.planDates && typeof p.planDates === "object") ? p.planDates : {};
           s.planDateTs = (p.planDateTs && typeof p.planDateTs === "object") ? p.planDateTs : {};
+          s.planDateDel = (p.planDateDel && typeof p.planDateDel === "object") ? p.planDateDel : {};
           s.exam = (p.exam && typeof p.exam === "object") ? p.exam : { terms:{}, termDel:{}, cur:"" };
           s.perf = (p.perf && typeof p.perf === "object") ? p.perf : { items:[], del:{} };
           Object.keys(s.planDates).forEach(function(k){
-            s.planDates[k] = Array.isArray(s.planDates[k]) ? cloneItems(s.planDates[k]) : [];
+            s.planDates[k] = Array.isArray(s.planDates[k]) ? cloneDateItems(s.planDates[k]) : [];
+          });
+          Object.keys(s.planDateDel).forEach(function(k){
+            var m = s.planDateDel[k];
+            if (!m || typeof m !== "object") { delete s.planDateDel[k]; return; }
+            Object.keys(m).forEach(function(id){ m[id] = +m[id] || 0; });
           });
           s.roadmapTs = +p.roadmapTs || 0;
           DAY_ORDER.forEach(function(d){
@@ -1737,15 +1775,25 @@
       var dk = dateForDow(dow);
       var isTodayDate = (dk === todayKey());
       var on = (viewSel !== "all" && +viewSel === dow);
+      var extra = datePlan(dk);
+      var extraN = (extra && extra.length) ? extra.length : 0;
       var b = document.createElement("button");
       b.type = "button";
       b.className = "dchip" + (on ? " on" : "") + (isTodayDate ? " is-today" : "");
       b.setAttribute("role","tab");
       b.setAttribute("aria-selected", on ? "true" : "false");
-      b.setAttribute("aria-label", DOW[dow] + "요일 " + mmdd(dk) + " 기록 보기" + (isTodayDate ? " (오늘)" : ""));
+      b.setAttribute("aria-label", DOW[dow] + "요일 " + mmdd(dk) + " 기록 보기" + (isTodayDate ? " (오늘)" : "") +
+        (extraN ? " · 이 날에 따로 넣은 할 일 " + extraN + "개" : ""));
       var l = document.createElement("span"); l.className = "dl"; l.textContent = DOW[dow];
       var db = document.createElement("span"); db.className = "db" + (isTodayDate ? "" : " date");
       db.textContent = isTodayDate ? "오늘" : mmdd(dk);
+      if (extraN){
+        var bx = document.createElement("i");
+        bx.className = "dx";
+        bx.textContent = "+" + extraN;
+        bx.setAttribute("aria-hidden", "true");
+        db.appendChild(bx);
+      }
       b.appendChild(l); b.appendChild(db);
       b.addEventListener("click", function(){ setSel(dow); });
       box.appendChild(b);
@@ -1827,6 +1875,13 @@
       }
       var d = document.createElement("span");
       d.className = "wk-d"; d.textContent = mmdd(date);
+      var exN = (datePlan(date) || []).length;
+      if (exN){
+        var wx = document.createElement("span");
+        wx.className = "wk-x"; wx.textContent = "+" + exN;
+        wx.setAttribute("aria-label", "이 날에 따로 넣은 할 일 " + exN + "개");
+        d.appendChild(wx);
+      }
       var pr = document.createElement("span");
       pr.className = "wk-p"; pr.textContent = doneN + "/" + items.length;
 
@@ -1875,6 +1930,13 @@
     body.className = "it-body";
     var t = document.createElement("div");
     t.className = "it-title";
+    if (datePlan(date) && idxOf(datePlan(date), it.id) >= 0){
+      var tag = document.createElement("span");
+      tag.className = "it-tag";
+      tag.textContent = mmdd(date) + "만";
+      tag.setAttribute("aria-label", mmdd(date) + " 이 날짜에만 넣은 할 일");
+      t.appendChild(tag);
+    }
     if (tgt && act <= 0){
       var m = document.createElement("span");
       m.className = "it-meta";
@@ -2024,10 +2086,56 @@
       return mmdd(k) + "(" + DOW[dowOf(k)] + ")";
     }).join(" · ");
   }
-  function buildAddCal(){
+  /* 달력은 '보이는 상태'가 그대로면 다시 그리지 않는다.
+     (다른 폰 동기화로 화면을 다시 그리는 순간에 날짜를 누르면, 버튼이 새로 만들어지며 누른 것이 사라졌다.
+      2026-12-01 지현 님: “여러 날 골라 넣었는데 그 날짜에 반영이 안 되어 있다” → 누른 날짜가 빠지는 원인) */
+  var calSig = "";
+  function calSignature(){
+    var ym = calMonthShown();
+    var parts = [ym.y, ym.m, viewDate, todayKey(),
+      (Array.isArray(addDateSel) ? addDateSel.slice().sort().join(",") : "")];
+    var last = new Date(ym.y, ym.m+1, 0).getDate();
+    for (var d=1; d<=last; d++){
+      var k = calKey(ym.y, ym.m, d);
+      var ex = datePlan(k);
+      parts.push(k + ":" + (ex ? ex.length : 0) + (dayFull(k) ? "*" : ""));
+    }
+    return parts.join("|");
+  }
+  // 고른 날짜 표시만 바꾼다 (달력을 새로 만들지 않는다 — 누르던 손가락 밑에서 버튼이 바뀌지 않게)
+  function paintCalSel(){
+    var grid = $("calGrid");
+    if (Array.isArray(addDateSel)){
+      var cells = grid ? grid.querySelectorAll(".cal-cell[data-key]") : [];
+      for (var i=0;i<cells.length;i++){
+        var k = cells[i].getAttribute("data-key");
+        var on = addDateSel.indexOf(k) >= 0;
+        cells[i].classList.toggle("on", on);
+        cells[i].classList.toggle("viewing", (k === viewDate) && !on);
+        cells[i].setAttribute("aria-pressed", on ? "true" : "false");
+        cells[i].setAttribute("aria-label", (cells[i].getAttribute("data-label") || "") + (on ? " · 선택됨" : ""));
+      }
+    }
+    var txt = $("calSelText");
+    if (txt){
+      var n = Array.isArray(addDateSel) ? addDateSel.length : 0;
+      txt.textContent = "넣을 날짜: " + selDatesText() + (n > 1 ? " (" + n + "일)" : "");
+    }
+    var sv = $("calAddView");
+    if (sv){
+      var inSel = Array.isArray(addDateSel) && addDateSel.indexOf(viewDate) >= 0;
+      sv.hidden = inSel;
+      sv.textContent = mmdd(viewDate) + "(" + DOW[dowOf(viewDate)] + ")도 넣기";
+      sv.setAttribute("aria-label", "지금 보고 있는 " + mmdd(viewDate) + " " + DOW[dowOf(viewDate)] + "요일도 넣을 날짜에 더하기");
+    }
+  }
+  function buildAddCal(force){
     var grid = $("calGrid");
     if (!grid) return;
     if (!Array.isArray(addDateSel) || !addDateSel.length) addDateSel = [viewDate];
+    var sig = calSignature();
+    if (!force && sig === calSig && grid.childElementCount){ paintCalSel(); return; }
+    calSig = sig;
     var ym = calMonthShown();
     $("calTitle").textContent = ym.y + "년 " + (ym.m+1) + "월";
     grid.innerHTML = "";
@@ -2045,7 +2153,7 @@
       }
       grid.appendChild(calCell(ym, dayN));
     }
-    $("calSelText").textContent = "넣을 날짜: " + selDatesText();
+    paintCalSel();
   }
   function calCell(ym, dayN){
     var key = calKey(ym.y, ym.m, dayN);
@@ -2057,8 +2165,9 @@
       (key === todayKey() ? " today" : "") +
       (key === viewDate && !on ? " viewing" : "") + (on ? " on" : "");
     b.textContent = String(dayN);
+    b.dataset.key = key;
     b.setAttribute("aria-pressed", on ? "true" : "false");
-    var label = (ym.m+1) + "월 " + dayN + "일 " + DOW[dow] + "요일" + (on ? " · 선택됨" : "");
+    var label = (ym.m+1) + "월 " + dayN + "일 " + DOW[dow] + "요일";
     var extra = datePlan(key);
     var full = dayFull(key);
     if (extra && extra.length){
@@ -2076,17 +2185,24 @@
       b.appendChild(star);
       label += " · 계획 100% 달성";
     }
-    b.setAttribute("aria-label", label);
+    b.dataset.label = label;
+    b.setAttribute("aria-label", label + (on ? " · 선택됨" : ""));
     b.addEventListener("click", function(){ toggleAddDate(key); });
     return b;
   }
   function toggleAddDate(key){
     var i = addDateSel.indexOf(key);
     // 아직 날짜를 직접 고치지 않았으면, 방금 누른 날짜로 바꾼다 (보고 있던 날에까지 같이 넣히지 않게)
+    // — 바꿔서 빠지는 날짜가 있으면 말해 준다 (조용히 빠지면 넣은 줄 안다)
     if (!addSelTouched && i < 0){
+      var dropped = addDateSel.filter(function(k){ return k !== key; });
       addDateSel = [key];
       addSelTouched = true;
-      buildAddCal();
+      paintCalSel();
+      if (dropped.length){
+        toast(mmdd(key) + "(" + DOW[dowOf(key)] + ")에 넣어요 · " +
+          dropped.slice(0,2).map(mmdd).join("·") + (dropped.length > 2 ? " 외" : "") + "은 빠졌어요");
+      }
       return;
     }
     if (i >= 0){
@@ -2094,7 +2210,7 @@
       addDateSel.splice(i,1);
     } else addDateSel.push(key);
     addSelTouched = true;
-    buildAddCal();
+    paintCalSel();
   }
 
   function buildEditor(it, date){
@@ -2261,8 +2377,11 @@
     if (!Array.isArray(list)) return;
     var i = idxOf(list, id);
     if (i < 0) return;
+    var now = Date.now();
     list[i] = mk(id, patch.emoji, patch.title, patch.note, patch.mins);
-    store.planDateTs[date] = Date.now();
+    list[i].upd = now;
+    if (!store.planDateTs) store.planDateTs = {};
+    store.planDateTs[date] = now;
   }
 
   function toggleItem(date, id){
@@ -2289,8 +2408,13 @@
       : "'" + it.title + "' 항목을 " + DOW[dow] + "요일 목록에서 지울까요?\n(다른 요일 목록은 그대로 둡니다)";
     if (!confirm(msg)) return;
     if (xi >= 0){
+      var now = Date.now();
       extra.splice(xi, 1);
-      store.planDateTs[date] = Date.now();
+      store.planDateTs[date] = now;
+      // 지운 항목은 시각을 남긴다 — 다른 폰이 예전 목록을 그대로 들고 있어도 되살아나지 않게
+      store.planDateDel = store.planDateDel || {};
+      var tm = store.planDateDel[date] || (store.planDateDel[date] = {});
+      tm[id] = now;
     }
     if (bi >= 0) arr.splice(bi, 1);
     saveStore();
@@ -2299,19 +2423,21 @@
   }
   // 달력에서 고른 날짜들에 할 일을 넣는다 (그 날짜에만 — 다른 주 같은 요일은 그대로)
   function addItem(title, mins, dates){
-    var id = uid();
     var now = Date.now();
+    store.planDateDel = store.planDateDel || {};
     dates.forEach(function(date){
       var list = store.planDates[date];
       if (!Array.isArray(list)) list = store.planDates[date] = [];
-      list.push(mk(id, "📝", title, "", clamp(mins||0, 0, 300)));
+      var it = mk(uid(), "📝", title, "", clamp(mins||0, 0, 300));
+      it.upd = now;
+      list.push(it);
       store.planDateTs[date] = now;
     });
     saveStore();
     var first = dates.slice().sort()[0];
     goDate(first);
     addDateSel = dates.slice();
-    addSelTouched = false;
+    addSelTouched = false;           // 다음에 달력을 누르면 그 날짜로 새로 고른다 (직전 날짜에 또 넣히지 않게)
     calYM = { y: parseKey(first).getFullYear(), m: parseKey(first).getMonth() };
     renderAll();
   }
@@ -3538,6 +3664,7 @@
       planTs: store.planTs || {},
       planDates: store.planDates || {},
       planDateTs: store.planDateTs || {},
+      planDateDel: store.planDateDel || {},
       roadmapTs: store.roadmapTs || 0,
       exam: { terms: examStore().terms, termDel: examStore().termDel },
       perf: perfStore()
@@ -3646,6 +3773,80 @@
   }
 
   // 서버 상태를 이 기기에 합친다 — 같은 항목은 더 최근에 바뀐 쪽을 남긴다.
+  // 서버 상태를 이 기기에 합친다 — 같은 항목은 더 최근에 바뀐 쪽을 남긴다.
+  function mergePlanDates(remote){
+    var rPD = (remote.planDates && typeof remote.planDates === "object") ? remote.planDates : {};
+    var rPDTs = (remote.planDateTs && typeof remote.planDateTs === "object") ? remote.planDateTs : {};
+    var rDel = (remote.planDateDel && typeof remote.planDateDel === "object") ? remote.planDateDel : {};
+    store.planDates = store.planDates || {};
+    store.planDateTs = store.planDateTs || {};
+    store.planDateDel = store.planDateDel || {};
+    // 지운 표시는 더 최근 시각을 남긴다
+    Object.keys(rDel).forEach(function(k){
+      var m = rDel[k];
+      if (!m || typeof m !== "object") return;
+      var t = store.planDateDel[k] || (store.planDateDel[k] = {});
+      Object.keys(m).forEach(function(id){
+        var ts = +m[id] || 0;
+        if (ts > (+t[id] || 0)) t[id] = ts;
+      });
+    });
+    var keys = {};
+    Object.keys(store.planDates).forEach(function(k){ keys[k] = 1; });
+    Object.keys(rPD).forEach(function(k){ keys[k] = 1; });
+    Object.keys(keys).forEach(function(k){
+      var rArr = Array.isArray(rPD[k]) ? rPD[k] : null;
+      var lArr = Array.isArray(store.planDates[k]) ? store.planDates[k] : null;
+      if (!rArr && !lArr) return;
+      var remTs = +rPDTs[k] || 0, locTs = +store.planDateTs[k] || 0;
+      var loc = lArr || [];
+      var rem = rArr || [];
+      // 예전 판 앱은 '그 날 것을 다 지움'을 빈 배열 + 새 시각으로만 표현했다.
+      // (그때 넣은 항목은 upd가 없다) 그 경우만 지운 것으로 받아들인다.
+      if (rArr && !rem.length && remTs > locTs){
+        var legacy = loc.filter(function(it){ return !(+it.upd > 0); });
+        if (legacy.length){
+          var tm = store.planDateDel[k] || (store.planDateDel[k] = {});
+          legacy.forEach(function(it){ if (!(+tm[it.id] > 0)) tm[it.id] = remTs; });
+          var keep = loc.filter(function(it){ return (+it.upd > 0); });
+          store.planDates[k] = keep;
+          store.planDateTs[k] = Math.max(remTs, locTs);
+          return;
+        }
+      }
+      var out = loc.slice(), pos = {};
+      out.forEach(function(it, i){ pos[it.id] = i; });
+      var changed = false;
+      rem.forEach(function(it){
+        if (!it || !it.id) return;
+        var id = String(it.id);
+        if (pos[id] !== undefined){
+          var cur = out[pos[id]];
+          if ((+it.upd || 0) > (+cur.upd || 0)){
+            var cp = cloneDateItems([it])[0];
+            if (id !== cp.id) cp.id = id;
+            out[pos[id]] = cp;
+            changed = true;
+          }
+          return;
+        }
+        var added = cloneDateItems([it])[0];
+        if (added.id !== id) added.id = id;
+        out.push(added);
+        pos[id] = out.length - 1;
+        changed = true;
+      });
+      var tm2 = store.planDateDel[k];
+      if (tm2){
+        var n0 = out.length;
+        out = out.filter(function(it){ return !(+tm2[it.id] > 0); });
+        if (out.length !== n0) changed = true;
+      }
+      if (changed) store.planDates[k] = out;
+      store.planDateTs[k] = Math.max(remTs, locTs);
+    });
+  }
+
   function mergeRemote(remote){
     if (!remote || typeof remote !== "object") return;
     var rPlanTs = remote.planTs || {};
@@ -3658,18 +3859,10 @@
         store.planTs[d] = rt;
       }
     });
-    var rPD = (remote.planDates && typeof remote.planDates === "object") ? remote.planDates : {};
-    var rPDTs = (remote.planDateTs && typeof remote.planDateTs === "object") ? remote.planDateTs : {};
-    store.planDates = store.planDates || {};
-    store.planDateTs = store.planDateTs || {};
-    Object.keys(rPD).forEach(function(k){
-      if (!Array.isArray(rPD[k])) return;
-      var rt2 = +rPDTs[k] || 0, lt2 = +store.planDateTs[k] || 0;
-      if (rt2 > lt2){
-        store.planDates[k] = cloneItems(rPD[k]);   // 빈 배열이면 그 날에만 넣은 할 일을 지운 것
-        store.planDateTs[k] = rt2;
-      }
-    });
+    /* 날짜별로 넣은 할 일은 **날짜 한 칸씩 통째로** 바꾸면 한 폰의 오래된 목록이 다른 폰의 목록을 지울 수 있다.
+       그래서 항목(id) 단위로 합친다 — 어느 쪽에 없으면 더하고, 같은 항목이면 더 최근에 바꾼(upd) 쪽을 남긴다.
+       지운 항목은 planDateDel[날짜][id] = 지운 시각으로 남겨 다른 폰에서 되살아나지 않게 한다. */
+    mergePlanDates(remote);
     var rDays = remote.days || {};
     Object.keys(rDays).forEach(function(k){
       var r = rDays[k];
@@ -3818,6 +4011,13 @@
       goDate(tk);
       calYM = { y: parseKey(tk).getFullYear(), m: parseKey(tk).getMonth() };
       renderAll();
+    });
+    // 지금 보고 있는 날짜를 넣을 날짜에 더한다 (처음 달력을 누르면 그 날로 바뀌며 빠지는 것을 직접 되돌릴 수 있게)
+    $("calAddView").addEventListener("click", function(){
+      if (!Array.isArray(addDateSel)) addDateSel = [];
+      if (addDateSel.indexOf(viewDate) < 0) addDateSel.push(viewDate);
+      addSelTouched = true;
+      paintCalSel();
     });
     Array.prototype.forEach.call(document.querySelectorAll("#addMinChips .minchip"), function(b){
       b.addEventListener("click", function(){
