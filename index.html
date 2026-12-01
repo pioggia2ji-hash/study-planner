@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-app-ver="2026-12-01-v15">
+<html lang="ko" data-app-ver="2026-12-01-v16">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -293,12 +293,6 @@
   .dchip.all{flex:0 0 46px;}
   .dchip.all .dl{font-size:12px;}
   .dchip .db.date{color:var(--faint);font-weight:700;letter-spacing:0;}
-  /* 그 날짜에만 넣은 할 일 개수 — 위 요일 칩에서 한눈에 */
-  .dchip .dx{
-    display:inline-block;margin-left:2px;padding:0 3px;border-radius:999px;
-    background:var(--mint);color:#fff;font-size:8.5px;font-weight:900;line-height:1.35;letter-spacing:-.02em;
-  }
-  .dchip.on .dx{background:var(--accent-ink);}
 
   /* ---------- week nav ---------- */
   .weeknav{display:flex;align-items:center;gap:6px;margin:0 0 8px;}
@@ -388,10 +382,6 @@
     display:inline-block;margin-right:4px;padding:0 5px;border-radius:999px;
     background:var(--mint-soft);color:var(--mint-ink);font-size:9.5px;font-weight:800;
     vertical-align:1px;letter-spacing:-.02em;
-  }
-  .wk-x{
-    display:inline-block;margin-left:4px;padding:0 5px;border-radius:999px;
-    background:var(--mint-soft);color:var(--mint-ink);font-size:10px;font-weight:800;
   }
 
   /* ---------- cards ---------- */
@@ -1287,7 +1277,6 @@
   var editing = null;           // { id, date } 편집 중인 항목
   var actualEdit = null;        // { id, date } 실제 걸린 시간 입력 중인 항목
   var addDateSel = null;        // 추가할 날짜 선택 ("YYYY-MM-DD" 배열)
-  var addSelTouched = false;    // 달력에서 날짜를 직접 고쳤는지 (처음 누른 날짜는 그 날짜로 바꿔 준다)
   var calYM = null;             // 달력에 보이는 달 { y, m }
 
   function normalizeRec(d){
@@ -1753,7 +1742,6 @@
   }
   function resetAddSel(){
     addDateSel = [viewDate];
-    addSelTouched = false;
     calYM = { y: parseKey(viewDate).getFullYear(), m: parseKey(viewDate).getMonth() };
   }
   function renderWeekNav(){
@@ -1787,13 +1775,6 @@
       var l = document.createElement("span"); l.className = "dl"; l.textContent = DOW[dow];
       var db = document.createElement("span"); db.className = "db" + (isTodayDate ? "" : " date");
       db.textContent = isTodayDate ? "오늘" : mmdd(dk);
-      if (extraN){
-        var bx = document.createElement("i");
-        bx.className = "dx";
-        bx.textContent = "+" + extraN;
-        bx.setAttribute("aria-hidden", "true");
-        db.appendChild(bx);
-      }
       b.appendChild(l); b.appendChild(db);
       b.addEventListener("click", function(){ setSel(dow); });
       box.appendChild(b);
@@ -1877,10 +1858,7 @@
       d.className = "wk-d"; d.textContent = mmdd(date);
       var exN = (datePlan(date) || []).length;
       if (exN){
-        var wx = document.createElement("span");
-        wx.className = "wk-x"; wx.textContent = "+" + exN;
-        wx.setAttribute("aria-label", "이 날에 따로 넣은 할 일 " + exN + "개");
-        d.appendChild(wx);
+        d.setAttribute("aria-label", mmdd(date) + " · 이 날에 따로 넣은 할 일 " + exN + "개");
       }
       var pr = document.createElement("span");
       pr.className = "wk-p"; pr.textContent = doneN + "/" + items.length;
@@ -2191,25 +2169,14 @@
     return b;
   }
   function toggleAddDate(key){
+    if (!Array.isArray(addDateSel) || !addDateSel.length) addDateSel = [viewDate];
     var i = addDateSel.indexOf(key);
-    // 아직 날짜를 직접 고치지 않았으면, 방금 누른 날짜로 바꾼다 (보고 있던 날에까지 같이 넣히지 않게)
-    // — 바꿔서 빠지는 날짜가 있으면 말해 준다 (조용히 빠지면 넣은 줄 안다)
-    if (!addSelTouched && i < 0){
-      var dropped = addDateSel.filter(function(k){ return k !== key; });
-      addDateSel = [key];
-      addSelTouched = true;
-      paintCalSel();
-      if (dropped.length){
-        toast(mmdd(key) + "(" + DOW[dowOf(key)] + ")에 넣어요 · " +
-          dropped.slice(0,2).map(mmdd).join("·") + (dropped.length > 2 ? " 외" : "") + "은 빠졌어요");
-      }
-      return;
-    }
+    // 누른 날짜는 그대로 켜고/끄기만 한다 — 다른 날짜가 조용히 빠지지 않는다
     if (i >= 0){
       if (addDateSel.length === 1){ toast("날짜를 하나는 골라 두세요"); return; }
       addDateSel.splice(i,1);
     } else addDateSel.push(key);
-    addSelTouched = true;
+    addDateSel.sort();
     paintCalSel();
   }
 
@@ -2437,7 +2404,6 @@
     var first = dates.slice().sort()[0];
     goDate(first);
     addDateSel = dates.slice();
-    addSelTouched = false;           // 다음에 달력을 누르면 그 날짜로 새로 고른다 (직전 날짜에 또 넣히지 않게)
     calYM = { y: parseKey(first).getFullYear(), m: parseKey(first).getMonth() };
     renderAll();
   }
@@ -4007,16 +3973,14 @@
     $("calToday").addEventListener("click", function(){
       var tk = todayKey();
       if (addDateSel.indexOf(tk) < 0) addDateSel = [tk];
-      addSelTouched = false;
       goDate(tk);
       calYM = { y: parseKey(tk).getFullYear(), m: parseKey(tk).getMonth() };
       renderAll();
     });
-    // 지금 보고 있는 날짜를 넣을 날짜에 더한다 (처음 달력을 누르면 그 날로 바뀌며 빠지는 것을 직접 되돌릴 수 있게)
+    // 지금 보고 있는 날짜를 넣을 날짜에 더한다
     $("calAddView").addEventListener("click", function(){
-      if (!Array.isArray(addDateSel)) addDateSel = [];
+      if (!Array.isArray(addDateSel)) addDateSel = [viewDate];
       if (addDateSel.indexOf(viewDate) < 0) addDateSel.push(viewDate);
-      addSelTouched = true;
       paintCalSel();
     });
     Array.prototype.forEach.call(document.querySelectorAll("#addMinChips .minchip"), function(b){
