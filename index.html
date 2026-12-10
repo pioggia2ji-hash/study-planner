@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-app-ver="2026-12-01-v16">
+<html lang="ko" data-app-ver="2026-12-10-v17">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -483,8 +483,8 @@
   .ev-row.today .ev-d,.ev-row.apply .ev-d{color:var(--accent-ink);}
   .ev-d i{font-style:normal;font-weight:700;color:var(--ink-soft);font-size:11px;}
   .ev-b{flex:1;min-width:0;}
-  .ev-b b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.4;}
-  .ev-b span{display:block;font-size:11.5px;color:var(--ink-soft);line-height:1.45;margin-top:2px;}
+  .ev-b b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}
+  .ev-b span{display:block;font-size:11.5px;color:var(--ink-soft);line-height:1.45;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere;}
   .ev-tag{
     flex:none;font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px;
     background:#fff;color:var(--accent-ink);border:1px solid var(--line2);white-space:nowrap;margin-top:1px;
@@ -493,6 +493,26 @@
   .ev-row.exam .ev-tag{color:var(--lav-ink);border-color:var(--lav-line);}
   .ev-row.off .ev-tag{color:#96712A;border-color:#EFD9A6;}
   .ev-foot{font-size:11px;color:var(--ink-soft);margin:10px 2px 0;line-height:1.5;}
+  /* 지난 일정 월별 접기 — 달 이름 줄이 곪 접기/펼치기 버튼 */
+  .ev-month.mbtn{
+    display:flex;align-items:center;gap:7px;width:100%;background:var(--panel);
+    border:1px solid var(--line);border-radius:11px;padding:8px 10px;margin:12px 0 6px;
+    font-family:inherit;font-size:11px;font-weight:800;color:var(--label);
+    letter-spacing:.02em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .ev-month.mbtn:active{background:var(--panel2);}
+  .ev-month.mbtn.open{background:var(--paper);border-color:var(--line2);}
+  .ev-month.mbtn .m-lbl{flex:none;}
+  .ev-month.mbtn .m-cnt{flex:1;min-width:0;color:var(--ink-soft);font-weight:700;}
+  .ev-month.mbtn .m-arw{flex:none;font-size:11px;font-weight:800;color:var(--ink-soft);}
+  .ev-past-toggle{
+    display:flex;align-items:center;gap:6px;width:100%;background:none;border:1px dashed var(--line2);
+    border-radius:10px;padding:6px 10px;margin:2px 0 6px;font-family:inherit;font-size:11px;
+    font-weight:800;color:var(--ink-soft);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .ev-past-toggle .p-lbl{flex:1;min-width:0;}
+  .ev-past-toggle .p-arw{flex:none;font-size:11px;font-weight:800;}
+  .ev-past-toggle:active{background:var(--panel);}
 
   /* ---------- checklist ---------- */
   .progress{height:8px;background:var(--track);border-radius:99px;overflow:hidden;margin:2px 0 14px;}
@@ -1092,6 +1112,12 @@
     { d:"2026-12-01", t:"진관사 체험", n:"10:00까지 · 학교 체험활동", k:"school" },
     { d:"2026-12-03", e:"2026-12-07", t:"일반고·국제고·자사고·외고 원서접수",
       n:"지원 학교 포함 · 서류·면접 일정은 학교별 공고 확인 / 특성화고는 특별 11/23~24, 일반 11/30~12/1", k:"apply" },
+    { d:"2026-12-11", t:"학급 활동 참가 동의서 마감",
+      n:"12/15 학급 행사 참가 동의서를 이날까지 제출 — 16:30 이후 전환기 프로그램은 동의서를 낸 사람만 참여", k:"apply" },
+    { d:"2026-12-15", t:"학급 단합 행사 · 전환기 프로그램",
+      n:["12:00~16:30 필수 참여 · 16:30~19:00는 희망자만(동의서 제출 후) · 학급 교실·5층 다목적실·체육관",
+         "12:00 청소 → 12:15 안전교육·오리엔테이션 → 12:25 점심(바베큐) → 13:30 학급 단합 체육 행사·전환기 프로그램 준비(체육관) → 16:00 종례 → 16:30 희망자 전환기 프로그램 준비"],
+      k:"school" },
     { d:"2026-12-23", t:"금요일 수업", n:"수요일인데 금요일 시간표로 수업", k:"swap" },
     { d:"2026-12-24", t:"학생회장선거", n:"학교 행사", k:"school" },
     { d:"2027-01-05", t:"금요일 수업", n:"화요일인데 금요일 시간표로 수업", k:"swap" },
@@ -1570,6 +1596,7 @@
 
   /* ================= 중3 전환기·고입 일정 ================= */
   var schedOpen = (lsGet(SCHED_KEY) === "1");
+  var pastOpen = {};   // { "2026-11": true } — 지난 일정 달의 펼침 상태(화면에서만 기억)
 
   function schedEnd(ev){ return ev.e || ev.d; }
   function schedState(ev){
@@ -1629,17 +1656,18 @@
     if (!schedOpen) return;
 
     body.innerHTML = "";
-    var curMonth = "";
+    /* 2026-12-10 지현 님 요청: "지나간 일정은 월별로 접혀서 안 보이면 좋겠어. 일정이 너무 길어져"
+       → 달마다 묶고, 이미 지난 일정은 그 달 안에서 기본으로 접어 둔다. 오늘·앞으로의 일정은 그대로 펼쳐 보인다. */
+    var groups = [], gmap = {};
     SCHED.forEach(function(ev){
+      var mk = ev.d.slice(0, 7);
+      if (!gmap[mk]){ gmap[mk] = { key: mk, evs: [] }; groups.push(gmap[mk]); }
+      gmap[mk].evs.push(ev);
+    });
+
+    function monthName(mk){ var p = mk.split("-"); return (+p[0]) + "년 " + (+p[1]) + "월"; }
+    function schedRow(ev){
       var st = schedState(ev);
-      var d0 = parseKey(ev.d);
-      var mLabel = d0.getFullYear() + "년 " + (d0.getMonth() + 1) + "월";
-      if (mLabel !== curMonth){
-        curMonth = mLabel;
-        var mh = document.createElement("div");
-        mh.className = "ev-month"; mh.textContent = mLabel;
-        body.appendChild(mh);
-      }
       var row = document.createElement("div");
       row.className = "ev-row " + (ev.k || "school") + (st === "today" ? " today" : "") + (st === "past" ? " past" : "");
       var dd = document.createElement("div");
@@ -1648,17 +1676,65 @@
       var bb = document.createElement("div");
       bb.className = "ev-b";
       var bt = document.createElement("b"); bt.textContent = ev.t; bb.appendChild(bt);
-      if (ev.n){
-        var ns = document.createElement("span"); ns.textContent = ev.n; bb.appendChild(ns);
-      }
+      var notes = ev.n ? ([].concat(ev.n)) : [];
+      notes.forEach(function(txt){
+        if (!txt) return;
+        var ns = document.createElement("span"); ns.textContent = txt; bb.appendChild(ns);
+      });
       var tg = document.createElement("span");
       tg.className = "ev-tag"; tg.textContent = schedTag(ev);
       row.appendChild(dd); row.appendChild(bb); row.appendChild(tg);
-      body.appendChild(row);
+      return row;
+    }
+
+    groups.forEach(function(g){
+      var past = [], live = [];
+      g.evs.forEach(function(ev){ (schedState(ev) === "past" ? past : live).push(ev); });
+      var open = !!pastOpen[g.key];
+
+      if (past.length && !live.length){
+        // 이 달이 통째로 지난 일정 — 달 이름 줄이 글자 그대로 접기/펼치기 버튼
+        var mb = document.createElement("button");
+        mb.type = "button";
+        mb.className = "ev-month mbtn" + (open ? " open" : "");
+        mb.setAttribute("aria-expanded", open ? "true" : "false");
+        var lbl = document.createElement("span"); lbl.className = "m-lbl"; lbl.textContent = monthName(g.key);
+        var cnt = document.createElement("span"); cnt.className = "m-cnt"; cnt.textContent = "지난 일정 " + past.length + "건";
+        var arw = document.createElement("span"); arw.className = "m-arw"; arw.setAttribute("aria-hidden", "true");
+        arw.textContent = open ? "▴" : "▾";
+        mb.appendChild(lbl); mb.appendChild(cnt); mb.appendChild(arw);
+        mb.addEventListener("click", function(){ pastOpen[g.key] = !pastOpen[g.key]; renderSched(); });
+        body.appendChild(mb);
+        if (open) past.forEach(function(ev){ body.appendChild(schedRow(ev)); });
+        return;
+      }
+
+      if (past.length || live.length){
+        var mh = document.createElement("div");
+        mh.className = "ev-month"; mh.textContent = monthName(g.key);
+        body.appendChild(mh);
+      }
+      if (past.length){
+        // 이번 달처럼 지난 일정과 남은 일정이 섭여 있는 달 — 지난 것만 접어 둔다
+        var pb = document.createElement("button");
+        pb.type = "button";
+        pb.className = "ev-past-toggle";
+        pb.setAttribute("aria-expanded", open ? "true" : "false");
+        var plbl = document.createElement("span"); plbl.className = "p-lbl";
+        plbl.textContent = "지난 일정 " + past.length + "건";
+        var parw = document.createElement("span"); parw.className = "p-arw"; parw.setAttribute("aria-hidden", "true");
+        parw.textContent = open ? "▴" : "▾";
+        pb.appendChild(plbl); pb.appendChild(parw);
+        pb.addEventListener("click", function(){ pastOpen[g.key] = !pastOpen[g.key]; renderSched(); });
+        body.appendChild(pb);
+        if (open) past.forEach(function(ev){ body.appendChild(schedRow(ev)); });
+      }
+      live.forEach(function(ev){ body.appendChild(schedRow(ev)); });
     });
+
     var foot = document.createElement("p");
     foot.className = "ev-foot";
-    foot.textContent = "11/16 가정통신문 기준 · 학사일정이 바뀌면 알려 주세요.";
+    foot.textContent = "11/16·12/10 가정통신문 기준 · 학사일정이 바뀌면 알려 주세요.";
     body.appendChild(foot);
   }
   function bindSched(){
