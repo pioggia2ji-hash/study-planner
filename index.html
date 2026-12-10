@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-app-ver="2026-12-10-v17">
+<html lang="ko" data-app-ver="2026-12-10-v18">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -763,6 +763,145 @@
   .banner button{margin-left:6px;border:0;background:#fff;border-radius:8px;padding:3px 8px;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--sun-ink);cursor:pointer;}
   footer{text-align:center;font-size:11px;color:var(--faint);padding:18px 6px 8px;line-height:1.7;}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+  /* ---------- 🎬 인강·빈칸 탭 (EBSi 주차별 진도표 · 토요일 빈칸 테스트) ---------- */
+  .tabs.four .tab{font-size:12.5px;padding:10px 2px;letter-spacing:-.02em;}
+  .ig-switch{display:flex;gap:5px;background:var(--tint);border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:var(--shadow);}
+  .ig-switch button{
+    flex:1;border:0;background:transparent;color:var(--ink-soft);font-family:inherit;font-weight:800;
+    font-size:12.5px;padding:9px 2px;border-radius:11px;cursor:pointer;white-space:nowrap;min-width:0;
+  }
+  .ig-switch button.on{background:#fff;color:var(--accent-ink);box-shadow:0 1px 5px rgba(150,110,80,.13);}
+
+  /* 요약 카드 */
+  .ig-sum .ig-line{display:flex;align-items:center;gap:8px;margin:0 0 4px;}
+  .ig-line .nm{flex:1;min-width:0;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em;}
+  .ig-line .nm i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--faint);margin-left:4px;}
+  .ig-line .ct{flex:none;font-size:12px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .ig-line .ct b{color:var(--accent-ink);font-size:13px;}
+  .ig-line .ct em{font-style:normal;color:var(--faint);font-weight:700;margin-left:3px;font-size:11px;}
+  .ig-bar{height:8px;border-radius:999px;background:var(--track);overflow:hidden;margin:0 0 12px;}
+  .ig-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--mint),#7FC6A1);transition:width .4s;}
+  .ig-bar.soc i{background:linear-gradient(90deg,var(--lav),#AF94DE);}
+  .ig-meta{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;}
+  .ig-chip{
+    font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;
+    background:var(--panel);color:var(--ink-soft);border:1px solid var(--line);
+  }
+  .ig-chip b{color:var(--accent-ink);}
+  .ig-chip.soon{background:var(--coral-soft);border-color:var(--line2);color:var(--accent-ink);}
+  .ig-links{display:flex;gap:6px;margin-top:11px;}
+  .ig-links a{
+    flex:1;text-align:center;text-decoration:none;font-size:11.5px;font-weight:800;color:var(--lav-ink);
+    background:var(--lav-soft);border:1px solid var(--lav-line);border-radius:10px;padding:8px 4px;
+  }
+  .ig-links a:active{filter:brightness(.97);}
+
+  /* 주차 카드 */
+  .ig-wk{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:9px;overflow:hidden;box-shadow:var(--shadow);}
+  .ig-wk.now{border-color:var(--coral);}
+  .ig-wk.done{background:var(--soft);}
+  .ig-wk-h{
+    display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;font-family:inherit;
+    padding:11px 12px;cursor:pointer;text-align:left;color:var(--ink);-webkit-tap-highlight-color:transparent;
+  }
+  .ig-wk-h:active{background:var(--panel);}
+  .ig-wk-n{
+    flex:none;width:30px;height:30px;border-radius:10px;background:var(--tint);color:var(--label);
+    font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
+  }
+  .ig-wk.now .ig-wk-n{background:var(--coral);color:#fff;}
+  .ig-wk.done .ig-wk-n{background:var(--mint);color:#fff;}
+  .ig-wk-m{flex:1;min-width:0;}
+  .ig-wk-m b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;}
+  .ig-wk-m i{
+    display:-webkit-box;font-style:normal;font-size:11px;color:var(--ink-soft);margin-top:2px;line-height:1.45;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;
+  }
+  .ig-wk-p{flex:none;text-align:right;font-size:11px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums;line-height:1.35;}
+  .ig-wk-p b{display:block;font-size:12.5px;color:var(--accent-ink);}
+  .ig-wk-p b.all{color:var(--mint-ink);}
+  .ig-wk-b{padding:0 12px 12px;border-top:1px dashed var(--line);}
+  .ig-crs{margin-top:11px;}
+  .ig-crs-h{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+  .ig-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none;}
+  .ig-dot.soc{background:var(--lav);}
+  .ig-crs-h b{font-size:12.5px;font-weight:800;letter-spacing:-.01em;}
+  .ig-crs-h .n{margin-left:auto;font-size:11px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .ig-crs-h .n b{color:var(--mint-ink);}
+  .ig-lecs{display:flex;flex-direction:column;gap:3px;}
+  .ig-lec{
+    display:flex;align-items:center;gap:8px;width:100%;background:var(--panel);border:1px solid transparent;
+    border-radius:10px;padding:8px 9px;font-family:inherit;text-align:left;cursor:pointer;color:var(--ink);
+    min-height:40px;-webkit-tap-highlight-color:transparent;transition:background .15s;
+  }
+  .ig-lec:active{background:var(--panel2);}
+  .ig-box{
+    flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);background:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:transparent;line-height:1;
+  }
+  .ig-lec.done .ig-box{background:var(--mint);border-color:var(--mint);color:#fff;}
+  .ig-no{flex:none;width:21px;font-size:11px;font-weight:800;color:var(--faint);font-variant-numeric:tabular-nums;}
+  .ig-tt{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}
+  .ig-lec.done .ig-tt{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(160,140,120,.45);}
+  .ig-min{flex:none;font-size:10.5px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums;}
+  .ig-tip{font-size:11.5px;color:var(--ink-soft);line-height:1.6;margin:11px 1px 9px;padding-left:18px;position:relative;word-break:keep-all;}
+  .ig-tip:before{content:"💡";position:absolute;left:0;top:0;font-size:11px;}
+  .ig-go{
+    width:100%;border:1px dashed var(--line2);background:var(--soft);color:var(--accent-ink);font-family:inherit;
+    font-weight:800;font-size:12.5px;border-radius:11px;padding:10px;cursor:pointer;
+  }
+  .ig-go:active{background:var(--panel2);}
+  .ig-go.done{color:var(--mint-ink);border-color:var(--mint-line);background:var(--mint-soft);}
+
+  /* 러셀 기숙 안내 */
+  .ig-dorm{background:var(--lav-soft);border:1px solid var(--lav-line);border-radius:16px;padding:13px 14px;margin:2px 0 10px;}
+  .ig-dorm b.t{display:block;font-size:13px;font-weight:800;color:var(--lav-ink);letter-spacing:-.01em;}
+  .ig-dorm p{margin:6px 0 0;font-size:11.5px;line-height:1.65;color:var(--ink-soft);word-break:keep-all;}
+
+  /* 빈칸 테스트 */
+  .ig-wks{display:flex;gap:5px;overflow-x:auto;padding:1px 1px 9px;margin:0 0 6px;-webkit-overflow-scrolling:touch;}
+  .ig-wkchip{
+    flex:none;border:1px solid var(--line2);background:#fff;color:var(--ink-soft);font-family:inherit;
+    font-size:11.5px;font-weight:800;border-radius:999px;padding:7px 11px;cursor:pointer;white-space:nowrap;
+  }
+  .ig-wkchip.on{background:var(--coral-soft);border-color:var(--coral);color:var(--accent-ink);}
+  .ig-wkchip.done{border-color:var(--mint-line);background:var(--mint-soft);color:var(--mint-ink);}
+  .ig-wkchip.on.done{background:var(--coral-soft);border-color:var(--coral);color:var(--accent-ink);}
+  .ig-sec-t{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;margin:14px 2px 8px;color:var(--ink);}
+  .ig-sec-t:first-child{margin-top:2px;}
+  .ig-sec-t .n{font-size:11px;font-weight:800;color:var(--accent-ink);background:var(--coral-soft);border-radius:999px;padding:2px 8px;}
+  .ig-q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow);}
+  .ig-q.ok{background:var(--mint-soft);border-color:var(--mint-line);}
+  .ig-q.no{background:var(--coral-soft);border-color:var(--line2);}
+  .ig-q-h{display:flex;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap;}
+  .ig-tag{font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px;background:var(--mint-soft);color:var(--mint-ink);border:1px solid var(--mint-line);flex:none;}
+  .ig-tag.soc{background:var(--lav-soft);color:var(--lav-ink);border-color:var(--lav-line);}
+  .ig-q.ok .ig-tag{background:#fff;}
+  .ig-q.no .ig-tag{background:#fff;}
+  .ig-q-lec{font-size:10.5px;color:var(--faint);font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ig-q-no{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--faint);flex:none;}
+  .ig-q-t{font-size:13.5px;line-height:1.8;margin:0 0 10px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+  .ig-bl{display:inline-block;min-width:54px;height:1.05em;border-bottom:2px solid var(--coral);vertical-align:-2px;margin:0 3px;}
+  .ig-show{
+    width:100%;border:1px solid var(--line2);background:var(--soft);color:var(--accent-ink);font-family:inherit;
+    font-weight:800;font-size:12.5px;border-radius:10px;padding:9px;cursor:pointer;
+  }
+  .ig-show:active{background:var(--panel2);}
+  .ig-aw{font-size:12.5px;font-weight:800;color:var(--accent-ink);margin:0 0 5px;line-height:1.5;}
+  .ig-aw b{background:var(--sun-soft);border-bottom:1.5px solid var(--sun);padding:0 5px;border-radius:4px;color:var(--sun-ink);}
+  .ig-e{font-size:11.5px;color:var(--ink-soft);line-height:1.65;margin:0 0 9px;word-break:keep-all;}
+  .ig-grade{display:flex;gap:6px;}
+  .ig-grade button{
+    flex:1;border:1px solid var(--line2);background:#fff;font-family:inherit;font-weight:800;font-size:12.5px;
+    border-radius:10px;padding:9px 4px;cursor:pointer;color:var(--ink-soft);min-height:40px;
+  }
+  .ig-grade button.on[data-r="o"]{background:var(--mint);border-color:var(--mint);color:#fff;}
+  .ig-grade button.on[data-r="x"]{background:var(--coral);border-color:var(--coral);color:#fff;}
+  .ig-empty{
+    font-size:12px;color:var(--ink-soft);background:var(--panel);border:1px dashed var(--line2);
+    border-radius:12px;padding:15px 13px;text-align:center;line-height:1.65;word-break:keep-all;
+  }
+  .ig-note{font-size:11px;color:var(--faint);line-height:1.6;margin:12px 2px 0;}
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001s !important;transition-duration:.001s !important;}
   }
@@ -808,10 +947,11 @@
     </div>
   </header>
 
-  <nav class="tabs" role="tablist">
+  <nav class="tabs four" role="tablist">
     <button class="tab on" data-tab="today" role="tab">오늘</button>
     <button class="tab" data-tab="exam" role="tab">시험·수행</button>
     <button class="tab" data-tab="history" role="tab">지난 기록</button>
+    <button class="tab" data-tab="ingang" role="tab">🎬 인강·빈칸</button>
   </nav>
 
   <div id="banner-slot"></div>
@@ -1020,6 +1160,24 @@
       </form>
       <p class="hint">마감일이 가까운 순서로 보이고, 끝낸 수행평가는 체크해서 흐리게 내려 두세요. <b>7일 안에 마감</b>이면 ‘오늘’ 탭 위쪽에도 한 줄로 알려 줘요.</p>
     </div>
+
+  </section>
+
+  <!-- ======= 🎬 인강·빈칸 ======= -->
+  <section id="tab-ingang" hidden>
+
+    <div class="ig-switch" role="tablist" aria-label="인강 진도표와 빈칸 테스트">
+      <button type="button" class="on" data-ig="sw" data-view="plan" role="tab" aria-selected="true">📅 주차별 진도</button>
+      <button type="button" data-ig="sw" data-view="test" role="tab" aria-selected="false">📝 토요일 빈칸</button>
+    </div>
+
+    <div id="igPlan"></div>
+    <div id="igTest" hidden></div>
+
+    <p class="ig-note">
+      강의 목록·시간은 EBSi 강좌 페이지에서 그대로 가져왔어요(2026-12-10 확인). 강의를 누르면 체크가 되고,
+      체크·빈칸 결과는 시트와 이 기기에 함께 저장돼요.
+    </p>
 
   </section>
 
@@ -3709,7 +3867,8 @@
       planDateDel: store.planDateDel || {},
       roadmapTs: store.roadmapTs || 0,
       exam: { terms: examStore().terms, termDel: examStore().termDel },
-      perf: perfStore()
+      perf: perfStore(),
+      ingang: igSync()
     };
   }
   function setSyncUI(state){
@@ -3935,6 +4094,7 @@
     }
     // 병합 결과는 저장만 하고 '새 변경'으로 치지 않는다 (계획 시각도 그대로 둔다)
     mergeExamPerf(remote);
+    if (remote.ingang) igMerge(remote.ingang);
     var cleaned = dropBogusNextWeek();
     persistStore();
     planSnap = JSON.stringify(store.plan);
@@ -3958,7 +4118,7 @@
           syncReady = true;
           renderAll(true);
           // 병합 결과가 서버에 있는 것과 다르면(이 기기에만 있는 기록·계획) 서버에 올려 둔을 맞춘다
-          if (syncDirty || JSON.stringify(res.state) !== JSON.stringify(snapshot())){
+          if (syncDirty || JSON.stringify(igNo(res.state)) !== JSON.stringify(igNo(snapshot()))){
             syncDirty = true;
             pushState(true);
           } else setSyncUI("ok");
@@ -3986,6 +4146,521 @@
     bootSync();
   }
 
+  /* ================= 🎬 인강·빈칸 (EBSi 주차별 진도표 + 토요일 빈칸 테스트) =================
+     강의 목록·강의 시간은 EBSi 강좌 페이지의 '강의목록'을 2026-12-10에 그대로 옮겨 적었다.
+       · 김청해 [개념완성] 통합과학1 (2022 개정) — 30강
+       · 박봄 [2028 수능 스타트] 통합사회 (2022 개정) — 27강
+     저장은 기존 플래너 저장값(g1-planner:v3)과 섞지 않고 "g1-planner:ingang" 하나에 모은다.
+     시트 동기화에는 snapshot()의 ingang 칸으로 실린다(모르는 칸은 서버가 그냥 흘려보낸다). */
+
+  var IG_KEY = "g1-planner:ingang";
+
+  /* 강의: "제목|분" 을 ; 로 이어 붙인 것 — 번호는 순서대로 1부터 */
+  var IG_LEC = {
+    sci: "과학의 기본량|51;과학의 기본량 문제 풀이|49;측정 표준과 정보|49;측정 표준과 정보 문제 풀이|49;1단원 과학의 기초 마무리|53;우주 초기에 생성된 원소|50;별의 진화와 원소의 생성|50;원소의 규칙성과 결합|52;이온 결합과 공유 결합|50;원소의 생성과 규칙성 문제 풀이(1)|53;원소의 생성과 규칙성 문제 풀이(2)|53;원소의 생성과 규칙성 문제 풀이(3)|54;지각과 생명체를 구성하는 물질|51;물질의 전기적 성질|47;자연의 구성 물질 문제 풀이(1)|50;자연의 구성 물질 문제 풀이(2)|49;2단원 물질과 규칙성 마무리|51;지구시스템의 구성과 상호작용|50;지권의 변화와 판 구조론|51;지구시스템 문제 풀이(1)|49;지구시스템 문제 풀이(2)|51;중력과 역학 시스템|51;충돌과 안전장치|51;역학 시스템 문제 풀이(1)|51;역학 시스템 문제 풀이(2)|53;생명시스템에서의 화학 반응|49;세포막을 통한 물질의 출입, 세포 내 정보의 흐름|49;생명시스템 문제 풀이(1)|51;생명시스템 문제 풀이(2)|49;3단원 시스템과 상호작용 마무리|55",
+    soc: "Ⅰ. 통합적 관점, Ⅱ. 인간, 사회, 환경과 행복(1)|49;Ⅱ. 인간, 사회, 환경과 행복(2)|49;Ⅱ. 인간, 사회, 환경과 행복(3)|49;Ⅲ. 자연환경과 인간(1)|49;Ⅲ. 자연환경과 인간(2)|49;Ⅲ. 자연환경과 인간(3)|49;Ⅳ. 문화와 다양성(1)|49;Ⅳ. 문화와 다양성(2)|49;Ⅳ. 문화와 다양성(3)|49;Ⅴ. 생활 공간과 사회(1)|49;Ⅴ. 생활 공간과 사회(2)|49;Ⅴ. 생활 공간과 사회(3)|49;Ⅰ. 인권 보장과 헌법(1)|49;Ⅰ. 인권 보장과 헌법(2)|49;Ⅰ. 인권 보장과 헌법(3)|49;Ⅱ. 사회 정의와 불평등(1)|49;Ⅱ. 사회 정의와 불평등(2)|49;Ⅱ. 사회 정의와 불평등(3)|49;Ⅲ. 시장경제와 지속가능발전(1)|49;Ⅲ. 시장경제와 지속가능발전(2)|49;Ⅲ. 시장경제와 지속가능발전(3)|49;Ⅲ. 시장경제와 지속가능발전(4)|49;Ⅳ. 세계화와 평화(1)|49;Ⅳ. 세계화와 평화(2)|49;Ⅴ. 미래와 지속가능한 삶(1)|49;Ⅴ. 미래와 지속가능한 삶(2)|49;Ⅴ. 미래와 지속가능한 삶(3)|49"
+  };
+  var IG_CRS = {
+    sci: { name: "통합과학1", who: "김청해" },
+    soc: { name: "통합사회", who: "박봄" }
+  };
+  var IG_parsed = {};
+  function igLecs(k){
+    if (!IG_parsed[k]){
+      IG_parsed[k] = IG_LEC[k].split(";").map(function(s, i){
+        var p = s.split("|");
+        return { n: i + 1, t: p[0], m: (+p[1] || 49) };
+      });
+    }
+    return IG_parsed[k];
+  }
+
+  /* 주차 배분 — 12월 입소 전 3주(과학 3~15강, 사회 6~14강) + 1/1~2/6 러셀 기숙 + 퇴소 후 3주(과학 16~30강, 사회 15~27강) */
+  var IG_WEEKS = [
+    { w: 1, from: "2026-12-14", to: "2026-12-20", sci: [3, 7], soc: [6, 8],
+      f: "측정 표준과 정보 · 1단원 마무리 · 우주 초기 원소 · 별의 진화",
+      tip: "과학은 월·수·금 저녁에 1강씩, 사회는 화·목에 1강씩. 금요일까지 끝내면 토요일은 빈칸 테스트만 하면 돼요." },
+    { w: 2, from: "2026-12-21", to: "2026-12-27", sci: [8, 11], soc: [9, 11],
+      f: "원소의 규칙성 · 이온 결합과 공유 결합 · 개념 문제 풀이",
+      tip: "문제 풀이 강의는 먼저 스스로 풀고, 틀린 문제의 해설만 골라 들어요. 이 주부터 1단원 복습 10분을 더해요." },
+    { w: 3, from: "2026-12-28", to: "2026-12-31", sci: [12, 15], soc: [12, 14],
+      f: "지각·생명체 구성 물질 · 물질의 전기적 성질",
+      tip: "기숙 입소 전 마지막 4일이에요. 욕심내지 말고 이 주 범위만 딱 끝내고, 1월 계획표를 정리해 두세요." },
+    { w: 4, from: "2027-02-07", to: "2027-02-14", sci: [16, 20], soc: [15, 18],
+      f: "2단원 마무리 · 지구 시스템 · 판 구조론",
+      tip: "퇴소 다음 날 시작이에요. 첫날은 1~15강 복습 30분으로 감을 잡고, 다음 날부터 새 강의를 들어요." },
+    { w: 5, from: "2027-02-15", to: "2027-02-21", sci: [21, 25], soc: [19, 22],
+      f: "중력과 역학 시스템 · 충돌과 안전장치",
+      tip: "과학 계산 문제가 나오는 단원이에요. 강의를 들은 날 교재 문제 3~4개만 바로 풀면 기억이 오래가요." },
+    { w: 6, from: "2027-02-22", to: "2027-02-28", sci: [26, 30], soc: [23, 27],
+      f: "생명 시스템 · 세계화와 평화 · 미래와 지속가능한 삶",
+      tip: "마지막 주에 완강이에요. 1~5주차에서 '다시 볼래요'한 문제만 다시 풀고 전체를 한 번 훑으면 끝." }
+  ];
+
+  /* 빈칸 테스트 — 주차별 7문항. k:과목 l:강의번호 q:문제(___가 빈칸) a:정답 e:한 줄 해설 */
+  var IG_QUIZ = [
+    [
+      { k: "sci", l: 3, q: "국제단위계에서 길이·질량·시간·전류·온도·물질량·광도처럼 기준이 되는 일곱 가지 양을 기본량이라 하고, 이것으로 정한 단위를 ___라 한다.", a: "기본단위", e: "속도(m/s)·힘(N)처럼 기본단위를 조합해 만든 단위는 유도단위예요." },
+      { k: "sci", l: 3, q: "물리량 사이에 성립하는 관계식으로 기본량에서 이끌어 낸 단위를 ___라 한다.", a: "유도단위", e: "기본단위 7개를 관계식으로 조합한 단위. '기본단위/유도단위' 구분이 시험에 자주 나와요." },
+      { k: "sci", l: 6, q: "우주가 팽창하며 온도가 낮아지는 초기에 수소와 ___ 같은 가벼운 원소가 처음 만들어졌다.", a: "헬륨", e: "빅뱅 후 약 3분 동안 양성자와 중성자가 결합해 수소·헬륨이 만들어졌어요." },
+      { k: "sci", l: 7, q: "태양 같은 별은 수소가 ___ 융합해 헬륨을 만드는 과정에서 에너지를 낸다.", a: "핵", e: "수소 핵융합이 별의 에너지원. 주계열성 단계에서 계속 일어나요." },
+      { k: "sci", l: 7, q: "질량이 큰 별은 마지막에 ___ 폭발을 일으키며 철보다 무거운 원소를 우주로 흩뿌린다.", a: "초신성", e: "초신성 폭발로 만들어진 무거운 원소가 지구와 우리 몸을 이루고 있어요." },
+      { k: "soc", l: 6, q: "자연을 인간이 이용하고 개발하는 대상으로만 보는 관점을 ___적 자연관이라 한다.", a: "인간 중심", e: "반대편에 자연과 인간이 함께 사는 생태 중심적 자연관이 있어요." },
+      { k: "soc", l: 7, q: "문화 요소의 의미는 그 사회의 ___ 속에서 정해지므로, 자기 기준만으로 다른 문화를 판단하면 안 된다.", a: "맥락", e: "같은 행동도 사회·문화적 맥락에 따라 뜻이 달라져요. 문화 상대주의의 출발점이에요." }
+    ],
+    [
+      { k: "sci", l: 8, q: "원소를 원자 번호 순서로 늘어놓으면 성질이 일정한 간격으로 되풀이되는데, 이를 원소의 ___성이라 한다.", a: "주기", e: "주기율표의 가로줄이 주기, 세로줄이 족이에요." },
+      { k: "sci", l: 8, q: "같은 ___에 있는 원소들은 원자가 전자 수가 같아 화학적 성질이 비슷하다.", a: "족", e: "1족 알칼리 금속, 17족 할로겐처럼 세로줄(족)이 성질을 닮아요." },
+      { k: "sci", l: 9, q: "금속 원자가 전자를 잃어 양이온이 되고 비금속 원자가 전자를 얻어 음이온이 되면서 ___ 결합이 만들어진다.", a: "이온", e: "NaCl처럼 양이온과 음이온이 정전기적 인력으로 붙어 있어요." },
+      { k: "sci", l: 9, q: "비금속 원소들이 전자를 서로 ___해 이루는 결합을 공유 결합이라 한다.", a: "공유", e: "물(H₂O), 이산화탄소(CO₂)처럼 분자를 이루는 결합이에요." },
+      { k: "soc", l: 9, q: "다른 문화를 그 사회의 맥락에서 이해하려는 태도를 문화 ___주의라 한다.", a: "상대", e: "문화 상대주의. 자기 문화 기준으로 평가하는 건 자문화 중심주의예요." },
+      { k: "soc", l: 10, q: "산업화와 함께 인구와 산업이 도시로 모이는 현상을 ___라 한다.", a: "도시화", e: "도시화가 빠르게 진행되면 주택·교통·환경 문제가 함께 생겨요." },
+      { k: "soc", l: 11, q: "지역 간 인구·소득·교육 기회의 차이가 커지는 것을 지역 ___이라 한다.", a: "불균등", e: "지역 불균등(불평등). 수도권 집중이 대표적인 예예요." }
+    ],
+    [
+      { k: "sci", l: 13, q: "지각을 이루는 규산염 광물은 규소 원자 하나를 중심으로 산소 원자 네 개가 결합한 ___ 구조를 기본으로 한다.", a: "사면체", e: "규산염 사면체. 지각과 맨틀을 이루는 가장 흔한 구조예요." },
+      { k: "sci", l: 13, q: "분자식은 같지만 원자의 배열이 달라 성질이 다른 화합물을 ___라 한다.", a: "이성질체", e: "탄소 화합물이 종류가 많은 이유 중 하나예요." },
+      { k: "sci", l: 14, q: "온도나 불순물에 따라 전기가 통하는 정도가 달라지는, 도체와 부도체의 중간 성질을 가진 물질을 ___라 한다.", a: "반도체", e: "규소가 대표적. 스마트폰 칩이 모두 반도체예요." },
+      { k: "sci", l: 14, q: "물질을 전기 전도성으로 나누면 도체, 반도체, ___로 나눌 수 있다.", a: "부도체", e: "부도체는 전자가 잘 움직이지 못해 전기가 거의 통하지 않아요." },
+      { k: "soc", l: 12, q: "산업화 이후 도시로 사람이 몰리면서 주택 부족, 교통 혼잡, 환경 오염 같은 ___ 문제가 생겼다.", a: "도시", e: "생활 공간 단원에서 늘 나오는 표현이에요." },
+      { k: "soc", l: 13, q: "인권도 국가 안전 보장과 질서 유지를 위해 ___로 제한될 수 있지만, 그 본질적인 내용은 침해할 수 없다.", a: "법률", e: "헌법 제37조 ② — 인권 제한은 반드시 '법률로'만 가능해요." },
+      { k: "soc", l: 13, q: "헌법에 규정된 국민의 권리를 ___이라 한다.", a: "기본권", e: "기본권은 국가 권력의 한계를 정하고 국민의 자유를 보장해요." }
+    ],
+    [
+      { k: "sci", l: 18, q: "지구 시스템은 지권, 수권, 기권, ___으로 나누어지며 서로 영향을 주고받는다.", a: "생물권", e: "화산이 뿜은 이산화탄소가 기권·수권·생물권에 영향을 주는 식으로 이어져요." },
+      { k: "sci", l: 19, q: "지구 표면을 덮고 있는 판은 맨틀의 ___로 조금씩 움직인다.", a: "대류", e: "맨틀 대류가 판을 밀고 당겨 지진·화산·습곡 산맥을 만들어요." },
+      { k: "sci", l: 19, q: "두 판이 서로 멀어지는 경계를 ___형 경계라 하고, 이곳에서 해령이 만들어진다.", a: "발산", e: "대서양 중앙 해령이 대표적. 새 지각이 계속 만들어져요." },
+      { k: "sci", l: 19, q: "판이 서로 충돌하는 경계는 ___형 경계로, 지진과 화산 활동이 활발하고 습곡 산맥이 만들어진다.", a: "수렴", e: "히말라야 산맥은 인도판과 유라시아판이 충돌해 생겼어요." },
+      { k: "soc", l: 16, q: "롤스는 불평등이 가장 불리한 사람에게 최대의 이익이 될 때만 정당하다고 보았는데, 이를 ___의 원리라 한다.", a: "차등", e: "롤스의 정의론은 자유의 원리와 차등의 원리, 두 가지로 설명해요." },
+      { k: "soc", l: 16, q: "개인의 자유와 권리를 최대한 보장하는 정의관을 ___주의 정의관이라 한다.", a: "자유", e: "자유주의는 '절차의 공정함', 공동체주의는 '공동체의 가치'를 중시해요." },
+      { k: "soc", l: 15, q: "국민이 국가에 일정한 행위를 요구할 수 있는 권리(청원권·재판청구권·국가배상청구권)를 ___적 기본권이라 한다.", a: "청구", e: "기본권은 자유권·평등권·사회권·참정권·청구권으로 나뉘어요." }
+    ],
+    [
+      { k: "sci", l: 22, q: "두 물체 사이에 서로 끌어당기는 힘으로, 질량이 클수록 크고 거리가 멀수록 작아지는 힘을 ___이라 한다.", a: "만유인력", e: "지구가 달을 잡아당기는 힘도 만유인력(중력)이에요." },
+      { k: "sci", l: 22, q: "같은 힘을 받을 때 질량이 큰 물체일수록 가속도가 ___다.", a: "작", e: "F = ma — 힘이 같으면 질량이 클수록 움직임이 덜 변해요." },
+      { k: "sci", l: 23, q: "에어백은 힘을 받는 시간을 늘려 ___을 줄여 주는 장치다.", a: "충격량", e: "충격량은 운동량의 변화량. 같은 사고라도 시간이 길면 힘이 작아져요." },
+      { k: "sci", l: 23, q: "충격량은 작용한 힘과 힘이 작용한 ___의 곱이다.", a: "시간", e: "그래서 안전장치는 '힘을 받는 시간'을 늘리는 쪽으로 설계해요." },
+      { k: "soc", l: 19, q: "시장 기능이 자원을 효율적으로 배분하지 못하는 경우를 시장의 ___이라 한다.", a: "실패", e: "독과점, 외부 비용, 공공재 부족이 대표적인 시장 실패예요." },
+      { k: "soc", l: 21, q: "경제 활동이 환경 용량을 넘지 않으면서 미래 세대도 살 수 있도록 하는 발전을 ___발전이라 한다.", a: "지속가능", e: "지속가능발전 — 환경·경제·사회를 함께 보는 개념이에요." },
+      { k: "soc", l: 22, q: "환경 오염처럼 시장 가격에 반영되지 않고 제3자가 떠안는 비용을 ___ 비용이라 한다.", a: "사회적", e: "외부 비용이라고도 해요. 시장 실패의 한 원인이에요." }
+    ],
+    [
+      { k: "sci", l: 26, q: "식물이 빛에너지를 이용해 포도당을 만드는 과정을 ___이라 한다.", a: "광합성", e: "광합성으로 만든 포도당이 생물의 에너지원이 돼요." },
+      { k: "sci", l: 26, q: "생명체가 포도당을 분해해 ATP 같은 에너지를 얻는 과정을 ___이라 한다.", a: "세포 호흡", e: "식물도 세포 호흡을 해요. 광합성과 헷갈리지 마세요." },
+      { k: "sci", l: 27, q: "물질이 농도가 높은 곳에서 낮은 곳으로 스스로 퍼져 나가는 것을 ___이라 한다.", a: "확산", e: "세포막을 통한 물질 출입의 기본 방식이에요." },
+      { k: "sci", l: 27, q: "DNA의 유전 정보를 바탕으로 RNA가 만들어지는 과정을 ___이라 한다.", a: "전사", e: "전사로 만든 mRNA를 읽어 단백질을 만드는 건 번역이에요." },
+      { k: "soc", l: 23, q: "자유 무역이 확대되고 교통·통신이 발달하면서 세계가 하나로 연결되는 현상을 ___라 한다.", a: "세계화", e: "세계화는 기회와 함께 불평등·문화 획일화 같은 문제도 낳아요." },
+      { k: "soc", l: 24, q: "전쟁이 없는 상태를 넘어 가난·차별 같은 구조적 폭력까지 해소된 상태의 평화를 ___적 평화라 한다.", a: "적극", e: "소극적 평화는 '전쟁이 없음', 적극적 평화는 '폭력이 없음'이에요." },
+      { k: "soc", l: 25, q: "환경 문제를 함께 해결하려는 책임 의식을 지닌 시민을 ___ 시민이라 한다.", a: "생태적", e: "지속가능한 삶을 위한 시민의 자질로 자주 나와요." }
+    ]
+  ];
+
+  /* ---------- 상태 ---------- */
+  var ig = null;               // { v, ts, seeded, chk:{ "sci:3": ms }, q:{ "w1q0": [등급, ms] } }
+  var igView = "plan";         // plan | test
+  var igWeek = 1;              // 빈칸 테스트에서 고른 주차
+  var igOpen = {};             // 주차 카드 접힘 상태 (기기에만)
+  var igRevealed = {};         // '정답 보기'를 누른 문항 (저장하지 않음)
+
+  function loadIg(){
+    var base = { v: 1, ts: 0, seeded: 0, chk: {}, q: {} };
+    var raw = lsGet(IG_KEY);
+    if (raw){
+      try{
+        var p = JSON.parse(raw);
+        if (p && typeof p === "object"){
+          base.chk = (p.chk && typeof p.chk === "object") ? p.chk : {};
+          base.q = (p.q && typeof p.q === "object") ? p.q : {};
+          base.ts = +p.ts || 0;
+          base.seeded = +p.seeded || 0;
+        }
+      }catch(e){}
+    }
+    if (!base.seeded){
+      // EBSi '나의 학습 진도율' 사진 기준(2026-12-10): 통합과학1 2/30강, 통합사회 5/27강
+      var now = Date.now();
+      ["sci:1", "sci:2", "soc:1", "soc:2", "soc:3", "soc:4", "soc:5"].forEach(function(k){
+        if (!base.chk[k]) base.chk[k] = now;
+      });
+      base.seeded = 1;
+      base.ts = now;
+      lsSet(IG_KEY, JSON.stringify(base));
+    }
+    return base;
+  }
+  function igReady(){ if (!ig) ig = loadIg(); return ig; }
+  function saveIg(){
+    if (!ig) return;
+    lsSet(IG_KEY, JSON.stringify(ig));
+    markDirty();               // 시트로도 한 번 보낸다(스냅숏에 ingang 칸이 실린다)
+  }
+
+  /* 체크는 "완료=+시각 / 해제=-시각" — 큰(최근) 쪽이 이겨서 다른 기기에서도 풀린 상태가 유지된다 */
+  function igDone(k, n){ var v = +igReady().chk[k + ":" + n] || 0; return v > 0; }
+  function igCount(k){
+    var d = 0;
+    igLecs(k).forEach(function(l){ if (igDone(k, l.n)) d++; });
+    return d;
+  }
+  function igAns(w, i){
+    var v = igReady().q["w" + w + "q" + i];
+    return (v && v.length) ? String(v[0] || "") : "";
+  }
+  function igSetAns(w, i, r){
+    igReady().q["w" + w + "q" + i] = [r, Date.now()];
+    ig.ts = Date.now();
+    saveIg();
+  }
+
+  /* 시트 동기화용 — snapshot()이 이 값을 ingang 칸에 실어 보낸다 */
+  function igSync(){
+    igReady();
+    return { v: 1, ts: ig.ts || 0, seeded: ig.seeded || 1, chk: ig.chk || {}, q: ig.q || {} };
+  }
+  function igMerge(r){
+    if (!r || typeof r !== "object") return;
+    igReady();
+    var changed = false;
+    if (r.chk && typeof r.chk === "object"){
+      Object.keys(r.chk).forEach(function(k){
+        var t = +r.chk[k] || 0;
+        if (Math.abs(t) > Math.abs(+ig.chk[k] || 0)){ ig.chk[k] = t; changed = true; }
+      });
+    }
+    if (r.q && typeof r.q === "object"){
+      Object.keys(r.q).forEach(function(k){
+        var v = r.q[k];
+        if (!v || !v.length) return;
+        var t = +v[1] || 0;
+        var cur = ig.q[k];
+        var ct = (cur && cur.length) ? (+cur[1] || 0) : 0;
+        if (t > ct){ ig.q[k] = [String(v[0] || ""), t]; changed = true; }
+      });
+    }
+    if (changed){
+      ig.ts = Math.max(ig.ts || 0, +r.ts || 0);
+      lsSet(IG_KEY, JSON.stringify(ig));
+    }
+  }
+
+  /* ingang 칸만 빼고 비교하기 — 시트가 모르는 칸을 떨어뜨려도 '계속 다시 올리기'가 되지 않게 */
+  function igNo(o){
+    if (!o || typeof o !== "object") return o;
+    var c = {};
+    Object.keys(o).forEach(function(k){ if (k !== "ingang") c[k] = o[k]; });
+    return c;
+  }
+
+  /* ---------- 작은 도우미 ---------- */
+  function igPct(a, b){ return b ? Math.round(a * 100 / b) : 0; }
+  function igFmt(m){
+    m = Math.round(m || 0);
+    var h = Math.floor(m / 60), mm = m % 60;
+    return h ? (h + "시간" + (mm ? " " + mm + "분" : "")) : (mm + "분");
+  }
+  function igMD(k){
+    var d = parseKey(k);
+    return (d.getMonth() + 1) + "/" + d.getDate() + "(" + DOW[d.getDay()] + ")";
+  }
+  function igWeekMin(w){
+    var m = 0;
+    igLecs("sci").forEach(function(l){ if (l.n >= w.sci[0] && l.n <= w.sci[1]) m += l.m; });
+    igLecs("soc").forEach(function(l){ if (l.n >= w.soc[0] && l.n <= w.soc[1]) m += l.m; });
+    return m;
+  }
+  function igWeekState(w){
+    var t = todayKey();
+    var d0 = Math.round((parseKey(w.from) - parseKey(t)) / 86400000);
+    var d1 = Math.round((parseKey(w.to) - parseKey(t)) / 86400000);
+    if (d0 > 0) return { k: "soon", tx: "D-" + d0 };
+    if (d1 < 0) return { k: "past", tx: "지난 주" };
+    return { k: "now", tx: "이번 주" };
+  }
+  function igCurWeek(){
+    for (var i = 0; i < IG_WEEKS.length; i++){
+      var s = igWeekState(IG_WEEKS[i]);
+      if (s.k === "now") return IG_WEEKS[i];
+      if (s.k === "soon") return IG_WEEKS[i];
+    }
+    return IG_WEEKS[IG_WEEKS.length - 1];
+  }
+  function igWeekDone(w){
+    var d = 0, t = 0;
+    for (var i = w.sci[0]; i <= w.sci[1]; i++){ t++; if (igDone("sci", i)) d++; }
+    for (var j = w.soc[0]; j <= w.soc[1]; j++){ t++; if (igDone("soc", j)) d++; }
+    return { d: d, t: t };
+  }
+  function igLecLabel(q){
+    var l = igLecs(q.k)[q.l - 1];
+    return pad(q.l) + "강 " + (l ? l.t : "");
+  }
+  function igBlank(txt){
+    return String(txt).split("___").join('<span class="ig-bl"></span>');
+  }
+  function igWeekAns(w){
+    var qs = IG_QUIZ[w - 1] || [], o = 0, x = 0;
+    qs.forEach(function(q, i){
+      var r = igAns(w, i);
+      if (r === "o") o++; else if (r === "x") x++;
+    });
+    return { o: o, x: x, d: o + x, t: qs.length };
+  }
+  function igAgainList(){
+    var out = [];
+    IG_WEEKS.forEach(function(w){
+      (IG_QUIZ[w.w - 1] || []).forEach(function(q, i){
+        if (igAns(w.w, i) === "x") out.push({ w: w.w, i: i });
+      });
+    });
+    return out;
+  }
+
+  /* ---------- 그리기: 진도표 ---------- */
+  function igSumLine(k, done, total){
+    var pct = igPct(done, total);
+    return '<div class="ig-line">' +
+      '<span class="ig-dot' + (k === "soc" ? " soc" : "") + '"></span>' +
+      '<span class="nm">' + IG_CRS[k].name + '<i>' + IG_CRS[k].who + '</i></span>' +
+      '<span class="ct"><b>' + done + '</b>/' + total + '<em>' + pct + '%</em></span>' +
+      '</div><div class="ig-bar' + (k === "soc" ? " soc" : "") + '"><i style="width:' + pct + '%"></i></div>';
+  }
+  function igCrsBlock(k, w){
+    var r = w[k], d = 0, i;
+    for (i = r[0]; i <= r[1]; i++) if (igDone(k, i)) d++;
+    var len = r[1] - r[0] + 1;
+    var all = igLecs(k);
+    var H = [];
+    H.push('<div class="ig-crs">');
+    H.push('<div class="ig-crs-h"><span class="ig-dot' + (k === "soc" ? " soc" : "") + '"></span><b>' + IG_CRS[k].name + ' ' + r[0] + '~' + r[1] + '강</b><span class="n"><b>' + d + '</b>/' + len + '</span></div>');
+    H.push('<div class="ig-lecs">');
+    for (i = r[0]; i <= r[1]; i++){
+      var l = all[i - 1];
+      if (!l) continue;
+      var done = igDone(k, i);
+      H.push('<button class="ig-lec' + (done ? ' done' : '') + '" type="button" data-ig="lec" data-crs="' + k + '" data-n="' + i + '" aria-pressed="' + (done ? 'true' : 'false') + '">' +
+        '<span class="ig-box">✓</span><span class="ig-no">' + pad(i) + '</span>' +
+        '<span class="ig-tt">' + l.t + '</span><span class="ig-min">' + l.m + '분</span></button>');
+    }
+    H.push('</div></div>');
+    return H.join("");
+  }
+  function igWeekCard(w){
+    var st = igWeekState(w);
+    var cnt = igWeekDone(w);
+    var open = !!igOpen[w.w];
+    var cls = "ig-wk" + (st.k === "now" ? " now" : "") + (cnt.d >= cnt.t ? " done" : "");
+    var nq = (IG_QUIZ[w.w - 1] || []).length;
+    var H = [];
+    H.push('<div class="' + cls + '">');
+    H.push('<button class="ig-wk-h" type="button" data-ig="wk" data-wk="' + w.w + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span class="ig-wk-n">' + w.w + '</span>' +
+      '<span class="ig-wk-m"><b>' + igMD(w.from) + '~' + igMD(w.to) + ' <span style="color:var(--faint);font-weight:700;font-size:11px;">' + st.tx + '</span></b>' +
+      '<i>' + w.f + '</i></span>' +
+      '<span class="ig-wk-p">' + (cnt.d >= cnt.t ? '<b class="all">완료 ✓</b>' : '<b>' + cnt.d + '/' + cnt.t + '강</b>') + igFmt(igWeekMin(w)) + '</span>' +
+      '</button>');
+    if (open){
+      H.push('<div class="ig-wk-b">');
+      H.push(igCrsBlock("sci", w));
+      H.push(igCrsBlock("soc", w));
+      H.push('<p class="ig-tip">' + w.tip + '</p>');
+      var qa = igWeekAns(w.w);
+      H.push('<button class="ig-go' + (cnt.d >= cnt.t ? ' done' : '') + '" type="button" data-ig="go" data-wk="' + w.w + '">📝 ' + w.w + '주차 빈칸 테스트 ' +
+        (qa.d ? '· ' + qa.o + ' ✓ ' + qa.x + ' ✕' : nq + '문항') + '</button>');
+      H.push('</div>');
+    }
+    H.push('</div>');
+    return H.join("");
+  }
+  function igDormCard(){
+    var now = (todayKey() >= "2027-01-01" && todayKey() <= "2027-02-06");
+    return '<div class="ig-dorm">' +
+      '<b class="t">🏫 2027-01-01 ~ 02-06 · 러셀 최상위관 기숙' + (now ? ' (지금 이 기간)' : '') + '</b>' +
+      '<p>이 5주는 EBSi 인강을 멈춰요. 기숙 커리큘럼과 자습 시간에 집중하고, 주말에 집에 왔을 때 밀린 강의 1~2개만 가볍게 들어요. 3주차까지 못 끝낸 강의가 있어도 이 기간에 억지로 메우지 말고, 퇴소 후 4주차에 그대로 이어서 들어요.</p>' +
+      '</div>';
+  }
+  function igPaintPlan(){
+    var host = $("igPlan");
+    if (!host) return;
+    var totS = igLecs("sci").length, totC = igLecs("soc").length;
+    var dS = igCount("sci"), dC = igCount("soc");
+    var leftN = 0, leftM = 0;
+    ["sci", "soc"].forEach(function(k){
+      igLecs(k).forEach(function(l){ if (!igDone(k, l.n)){ leftN++; leftM += l.m; } });
+    });
+    var cw = igCurWeek(), cws = igWeekState(cw), cwc = igWeekDone(cw);
+    var H = [];
+    H.push('<div class="card ig-sum">');
+    H.push('<div class="card-h"><div class="card-t"><span class="ico">🎬</span>EBSi 인강 진도</div>' +
+      '<span class="card-sub">' + (dS + dC) + '/' + (totS + totC) + '강 · ' + igPct(dS + dC, totS + totC) + '%</span></div>');
+    H.push(igSumLine("sci", dS, totS));
+    H.push(igSumLine("soc", dC, totC));
+    H.push('<div class="ig-meta">' +
+      '<span class="ig-chip soon">' + cw.w + '주차 ' + cws.tx + ' · ' + (cwc.t - cwc.d) + '강 남음</span>' +
+      '<span class="ig-chip">남은 <b>' + leftN + '강</b> · 약 ' + igFmt(leftM) + '</span>' +
+      '<span class="ig-chip">완강 <b>2027-02-28</b></span>' +
+      '</div>');
+    H.push('<p class="ig-tip" style="margin-top:11px;">하루 1~2강이면 6주에 두 강좌를 다 끝내요. 과학은 수요일 체크리스트의 <b>🧪 공통과학 고1 90분</b>에 2강씩 묶어도 좋아요.</p>');
+    H.push('</div>');
+
+    IG_WEEKS.forEach(function(w){
+      H.push(igWeekCard(w));
+      if (w.w === 3) H.push(igDormCard());
+    });
+
+    H.push('<div class="card">');
+    H.push('<div class="card-h"><div class="card-t"><span class="ico">📖</span>이렇게 하면 돼요</div></div>');
+    H.push('<p class="ig-tip">개념 강의를 먼저 완강하고, 문제 풀이 강의는 <b>교재 문제를 먼저 푼 뒤 틀린 것만</b> 골라 들어요.</p>');
+    H.push('<p class="ig-tip">토요일 저녁에 그 주 빈칸 테스트(7문항)를 풀고, 일요일엔 <b>다시 볼래요</b>한 문제만 다시 봐요.</p>');
+    H.push('<p class="ig-tip">한 주를 못 채우면 다음 주에 얹지 말고, 남은 강의를 그대로 순서대로 따라가요. 밀린 걸 한꺼번에 몰아 듣는 게 제일 오래 안 남아요.</p>');
+    H.push('</div>');
+
+    host.innerHTML = H.join("");
+  }
+
+  /* ---------- 그리기: 빈칸 테스트 ---------- */
+  function igQCard(w, i, retry){
+    var q = (IG_QUIZ[w - 1] || [])[i];
+    if (!q) return "";
+    var qid = "w" + w + "q" + i;
+    var r = igAns(w, i);
+    var show = (r === "o" || r === "x" || !!igRevealed[qid]);
+    var n = IG_QUIZ[w - 1].length;
+    var H = [];
+    H.push('<div class="ig-q' + (r === "o" ? ' ok' : (r === "x" ? ' no' : '')) + '">');
+    H.push('<div class="ig-q-h"><span class="ig-tag' + (q.k === "soc" ? ' soc' : '') + '">' + (q.k === "soc" ? '통합사회' : '통합과학') + '</span>' +
+      '<span class="ig-q-lec">' + igLecLabel(q) + '</span>' +
+      '<span class="ig-q-no">' + (retry ? w + '주차' : (i + 1) + '/' + n) + '</span></div>');
+    H.push('<p class="ig-q-t">' + igBlank(q.q) + '</p>');
+    if (!show){
+      H.push('<button class="ig-show" type="button" data-ig="rev" data-qid="' + qid + '">정답 보기</button>');
+    } else {
+      H.push('<p class="ig-aw">정답 <b>' + q.a + '</b></p>');
+      H.push('<p class="ig-e">' + q.e + '</p>');
+      H.push('<div class="ig-grade">' +
+        '<button type="button" class="' + (r === "o" ? 'on' : '') + '" data-ig="g" data-qid="' + qid + '" data-r="o">알았어요 ✓</button>' +
+        '<button type="button" class="' + (r === "x" ? 'on' : '') + '" data-ig="g" data-qid="' + qid + '" data-r="x">다시 볼래요 ✕</button>' +
+        '</div>');
+    }
+    H.push('</div>');
+    return H.join("");
+  }
+  function igPaintTest(){
+    var host = $("igTest");
+    if (!host) return;
+    var H = [];
+    H.push('<div class="ig-wks">');
+    IG_WEEKS.forEach(function(w){
+      var qa = igWeekAns(w.w);
+      var md = parseKey(w.from);
+      H.push('<button class="ig-wkchip' + (w.w === igWeek ? ' on' : '') + (qa.t && qa.d >= qa.t ? ' done' : '') + '" type="button" data-ig="wq" data-wk="' + w.w + '">' +
+        w.w + '주 · ' + (md.getMonth() + 1) + '/' + md.getDate() + (qa.d ? ' · ' + qa.o + '✓ ' + qa.x + '✕' : '') + '</button>');
+    });
+    H.push('</div>');
+
+    var again = igAgainList();
+    if (again.length){
+      H.push('<div class="ig-sec-t"><span class="ico">🔁</span>다시 볼 문제 · 일요일 복습<span class="n">' + again.length + '문항</span></div>');
+      again.forEach(function(it){ H.push(igQCard(it.w, it.i, true)); });
+    }
+
+    var w = IG_WEEKS[igWeek - 1];
+    var qs = IG_QUIZ[igWeek - 1] || [];
+    var qa = igWeekAns(igWeek);
+    H.push('<div class="ig-sec-t"><span class="ico">📝</span>' + igWeek + '주차 빈칸 테스트<span class="n">' + qa.o + ' ✓ · ' + qa.x + ' ✕</span></div>');
+    H.push('<p class="ig-note" style="margin:-2px 2px 10px;">' + igMD(w.from) + '~' + igMD(w.to) + ' 범위 · 통합과학1 ' + w.sci[0] + '~' + w.sci[1] + '강 / 통합사회 ' + w.soc[0] + '~' + w.soc[1] + '강에서 냈어요.</p>');
+    qs.forEach(function(q, i){ H.push(igQCard(igWeek, i, false)); });
+
+    if (!qs.length){
+      H.push('<div class="ig-empty">이 주차 문제가 아직 없어요.</div>');
+    }
+    host.innerHTML = H.join("");
+  }
+
+  var igInitOpen = false;
+  function igEnsureOpen(){
+    if (igInitOpen) return;
+    igInitOpen = true;
+    if (Object.keys(igOpen).length) return;
+    igOpen[igCurWeek().w] = true;     // 처음 열면 지금(또는 다음) 주차만 펼쳐 둔다
+  }
+
+  function renderIngang(){
+    var sv = $("tab-ingang");
+    if (!sv) return;
+    igReady();
+    igEnsureOpen();
+    Array.prototype.forEach.call(sv.querySelectorAll("[data-ig='sw']"), function(b){
+      var on = b.getAttribute("data-view") === igView;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (igView === "plan"){
+      $("igPlan").hidden = false;
+      $("igTest").hidden = true;
+      igPaintPlan();
+    } else {
+      $("igPlan").hidden = true;
+      $("igTest").hidden = false;
+      igPaintTest();
+    }
+  }
+
+  function igToggle(k, n){
+    igReady();
+    var key = k + ":" + n, now = Date.now();
+    var was = igDone(k, n);
+    ig.chk[key] = was ? -now : now;
+    ig.ts = now;
+    saveIg();
+    renderIngang();
+    var c = igCount(k), t = igLecs(k).length;
+    toast((was ? "↩️ " : "✅ ") + pad(n) + "강 " + (was ? "체크를 풀었어요" : "완료 · " + IG_CRS[k].name + " " + c + "/" + t));
+  }
+  function igGrade(qid, r){
+    var m = /^w(\d+)q(\d+)$/.exec(qid || "");
+    if (!m) return;
+    var w = +m[1], i = +m[2];
+    var cur = igAns(w, i);
+    igSetAns(w, i, (cur === r) ? "" : r);
+    renderIngang();
+  }
+
+  function bindIngang(){
+    var sv = $("tab-ingang");
+    if (!sv) return;
+    sv.addEventListener("click", function(e){
+      var el = e.target;
+      while (el && el !== sv && !(el.getAttribute && el.getAttribute("data-ig"))) el = el.parentNode;
+      if (!el || el === sv || !el.getAttribute) return;
+      var act = el.getAttribute("data-ig");
+      if (act === "sw"){
+        igView = el.getAttribute("data-view") || "plan";
+        igRevealed = {};
+        renderIngang();
+      } else if (act === "wk"){
+        var wk = el.getAttribute("data-wk");
+        igOpen[wk] = !igOpen[wk];
+        igPaintPlan();
+      } else if (act === "lec"){
+        igToggle(el.getAttribute("data-crs"), +el.getAttribute("data-n"));
+      } else if (act === "go"){
+        igWeek = +el.getAttribute("data-wk") || 1;
+        igView = "test";
+        igRevealed = {};
+        renderIngang();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (act === "wq"){
+        igWeek = +el.getAttribute("data-wk") || 1;
+        igPaintTest();
+      } else if (act === "rev"){
+        igRevealed[el.getAttribute("data-qid")] = 1;
+        if (igView === "test") igPaintTest();
+      } else if (act === "g"){
+        igGrade(el.getAttribute("data-qid"), el.getAttribute("data-r"));
+      }
+    });
+  }
+
   /* ================= render all ================= */
   function renderAll(preserveTyping){
     renderWeekNav();
@@ -4001,6 +4676,7 @@
     renderTimerLink();
     paintSets();
     paintTimer();
+    if ($("tab-ingang") && !$("tab-ingang").hidden) renderIngang();
   }
 
   function openTab(name){
@@ -4010,9 +4686,11 @@
     $("tab-today").hidden = name !== "today";
     $("tab-exam").hidden = name !== "exam";
     $("tab-history").hidden = name !== "history";
+    $("tab-ingang").hidden = name !== "ingang";
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (name === "history") renderHistory();
     if (name === "exam") renderExam();
+    if (name === "ingang") renderIngang();
   }
 
   function bindTabs(){
@@ -4099,6 +4777,7 @@
     bindFeedback();
     bindUI();
     bindExam();
+    bindIngang();
     paintSound();
     if (dropBogusNextWeek()) persistStore();
     renderAll();
