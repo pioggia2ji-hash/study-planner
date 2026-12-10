@@ -4395,7 +4395,8 @@
     return pad(q.l) + "강 " + (l ? l.t : "");
   }
   function igBlank(txt){
-    return String(txt).split("___").join('<span class="ig-bl"></span>');
+    // 화면에는 밑줄만, 읽어 주는 기기에는 '빈칸'이라고 알려 준다
+    return String(txt).split("___").join('<span class="ig-bl"><span class="sr">빈칸</span></span>');
   }
   function igWeekAns(w){
     var qs = IG_QUIZ[w - 1] || [], o = 0, x = 0;
