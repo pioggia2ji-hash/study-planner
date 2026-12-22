@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="파란 리본 아이콘">
+  <defs>
+    <!-- 배경: 아주 연한 하늘빛 그라데이션 -->
+    <radialGradient id="bg" cx="50%" cy="36%" r="82%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#F3F9FF"/>
+      <stop offset="100%" stop-color="#D6E9FF"/>
+    </radialGradient>
+
+    <!-- 리본 고리(왼쪽/오른쪽) -->
+    <linearGradient id="loopL" x1="70" y1="120" x2="240" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A9DBFF"/>
+      <stop offset="34%" stop-color="#5CB0FA"/>
+      <stop offset="72%" stop-color="#2B7BE6"/>
+      <stop offset="100%" stop-color="#1A58C2"/>
+    </linearGradient>
+    <linearGradient id="loopR" x1="442" y1="120" x2="272" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A9DBFF"/>
+      <stop offset="34%" stop-color="#5CB0FA"/>
+      <stop offset="72%" stop-color="#2B7BE6"/>
+      <stop offset="100%" stop-color="#1A58C2"/>
+    </linearGradient>
+
+    <!-- 리본 꼬리 -->
+    <linearGradient id="tailL" x1="250" y1="250" x2="170" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3D93F2"/>
+      <stop offset="55%" stop-color="#2773E0"/>
+      <stop offset="100%" stop-color="#1B5AC6"/>
+    </linearGradient>
+    <linearGradient id="tailR" x1="262" y1="250" x2="342" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3D93F2"/>
+      <stop offset="55%" stop-color="#2773E0"/>
+      <stop offset="100%" stop-color="#1B5AC6"/>
+    </linearGradient>
+
+    <!-- 가운데 매듭 -->
+    <linearGradient id="knot" x1="226" y1="192" x2="288" y2="274" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9AD3FF"/>
+      <stop offset="30%" stop-color="#4B9EF7"/>
+      <stop offset="68%" stop-color="#2168D8"/>
+      <stop offset="100%" stop-color="#154DB5"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1D5FC8" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- 배경 (꽉 찬 사각형: 홈 화면 마스크에서도 잘림 없음) -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
+
+  <!-- 장식용 아주 옅은 원형 광채 -->
+  <circle cx="256" cy="238" r="196" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="256" cy="238" r="196" fill="none" stroke="#CBE4FF" stroke-width="3" opacity="0.8"/>
+
+  <g transform="translate(256 252) scale(0.94) translate(-256 -252)">
+  <g filter="url(#softShadow)">
+    <!-- 꼬리 (고리·매듭 뒤에 놓임) -->
+    <path d="M 228 258 C 216 306 196 356 172 379 L 205 371 L 208 405 C 240 356 258 306 272 262 Z" fill="url(#tailL)"/>
+    <path d="M 284 258 C 296 306 316 356 340 379 L 307 371 L 304 405 C 272 356 254 306 240 262 Z" fill="url(#tailR)"/>
+
+    <!-- 꼬리 접힘 음영 -->
+    <path d="M 234 262 C 226 304 208 350 186 384 L 205 371 L 196 366 C 216 336 230 300 240 266 Z" fill="#12429F" opacity="0.35"/>
+    <path d="M 278 262 C 286 304 304 350 326 384 L 307 371 L 316 366 C 296 336 282 300 272 266 Z" fill="#12429F" opacity="0.35"/>
+
+    <!-- 왼쪽 고리 -->
+    <path d="M 236 212 C 204 170 150 124 100 132 C 52 140 28 208 50 262 C 68 306 122 308 166 278 C 190 262 214 250 236 242 Z" fill="url(#loopL)"/>
+    <!-- 오른쪽 고리 -->
+    <path d="M 276 212 C 308 170 362 124 412 132 C 460 140 484 208 462 262 C 444 306 390 308 346 278 C 322 262 298 250 276 242 Z" fill="url(#loopR)"/>
+
+    <!-- 고리 안쪽 접힘 음영 (매듭 쪽) -->
+    <path d="M 236 214 C 214 194 190 180 162 174 C 190 198 206 224 212 250 L 236 242 Z" fill="#12429F" opacity="0.32"/>
+    <path d="M 276 214 C 298 194 322 180 350 174 C 322 198 306 224 300 250 L 276 242 Z" fill="#12429F" opacity="0.32"/>
+
+    <!-- 고리 아래쪽 접힘 음영 -->
+    <path d="M 236 242 C 212 250 190 262 168 276 C 144 292 116 300 92 296 C 122 306 154 300 178 284 C 198 271 218 259 236 250 Z" fill="#12429F" opacity="0.22"/>
+    <path d="M 276 242 C 300 250 322 262 344 276 C 368 292 396 300 420 296 C 390 306 358 300 334 284 C 314 271 294 259 276 250 Z" fill="#12429F" opacity="0.22"/>
+
+    <!-- 고리 하이라이트 (광택) -->
+    <path d="M 210 186 C 180 158 140 136 102 142" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 302 186 C 332 158 372 136 410 142" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 78 186 C 66 206 64 232 72 254" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.35"/>
+    <path d="M 434 186 C 446 206 448 232 440 254" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- 매듭(가운데 묶은 부분) -->
+    <rect x="223" y="190" width="66" height="84" rx="25" fill="url(#knot)"/>
+    <!-- 매듭 좌우 접힘선 -->
+    <path d="M 240 198 C 232 216 232 246 240 266" fill="none" stroke="#0F3F9C" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+    <path d="M 272 198 C 280 216 280 246 272 266" fill="none" stroke="#0F3F9C" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+    <!-- 매듭 하이라이트 -->
+    <rect x="236" y="201" width="13" height="34" rx="6.5" fill="#FFFFFF" opacity="0.42"/>
+    <rect x="236" y="243" width="10" height="12" rx="5" fill="#FFFFFF" opacity="0.18"/>
+  </g>
+  </g>
+</svg>
